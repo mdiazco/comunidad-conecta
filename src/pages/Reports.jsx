@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import KpiCard from '@/components/dashboard/KpiCard';
+import MonthlyReportDialog from '@/components/reports/MonthlyReportDialog';
 import { isSuperAdmin } from '@/lib/permissions';
 import { getMyTasks } from '@/lib/votingApi';
 import { WORK_ORDER_STATUS, isWorkOrderOpen, formatDate } from '@/lib/industrial';
@@ -195,6 +196,7 @@ export default function Reports() {
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
+          {isAdmin && <MonthlyReportDialog plants={plants} />}
           <Button variant="outline" size="sm" onClick={exportCSV} className="gap-1.5">
             <FileSpreadsheet className="h-3.5 w-3.5" /> Excel
           </Button>
