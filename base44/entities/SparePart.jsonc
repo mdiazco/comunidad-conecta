@@ -1,0 +1,153 @@
+{
+  "name": "SparePart",
+  "type": "object",
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "C\u00f3digo \u00fanico del repuesto"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre del repuesto o material"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "mecanico",
+        "electrico",
+        "hidraulico",
+        "neumatico",
+        "lubricante",
+        "consumible",
+        "epp",
+        "otro"
+      ],
+      "default": "mecanico",
+      "description": "Categor\u00eda"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "unidad",
+        "litro",
+        "kilogramo",
+        "metro",
+        "caja",
+        "juego"
+      ],
+      "default": "unidad",
+      "description": "Unidad de medida"
+    },
+    "stock": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock actual"
+    },
+    "min_stock": {
+      "type": "number",
+      "default": 0,
+      "description": "Stock m\u00ednimo"
+    },
+    "location": {
+      "type": "string",
+      "description": "Ubicaci\u00f3n en bodega"
+    },
+    "supplier_name": {
+      "type": "string",
+      "description": "Proveedor"
+    },
+    "unit_cost": {
+      "type": "number",
+      "default": 0,
+      "description": "Costo unitario (CLP)"
+    },
+    "plant_id": {
+      "type": "string",
+      "description": "ID de la planta"
+    },
+    "plant_name": {
+      "type": "string",
+      "description": "Nombre de la planta (cach\u00e9)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active",
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "description": "Estado"
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "unit"
+  ]
+}

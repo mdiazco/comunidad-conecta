@@ -1,4 +1,4 @@
-// Role hierarchy and permission checks for Comunidad Conecta 2.0
+// Role hierarchy and permission checks for VERTEX MAINTENANCE
 
 export function isSuperAdmin(user) {
   return user?.role === 'superadmin' || user?.role === 'admin';

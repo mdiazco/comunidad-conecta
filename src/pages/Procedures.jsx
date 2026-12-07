@@ -52,11 +52,11 @@ export default function Procedures() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Procedimientos Operativos</h1>
-          <p className="text-muted-foreground">Documentos de referencia y flujos de tareas</p>
+          <h1 className="text-2xl font-bold">Procedimientos técnicos</h1>
+          <p className="text-muted-foreground">Documentación técnica, protocolos y flujos de trabajo</p>
         </div>
         <Button onClick={() => setFormOpen(true)}>
-          <Plus className="h-4 w-4 mr-2" /> Nuevo Procedimiento
+          <Plus className="h-4 w-4 mr-2" /> Nuevo procedimiento
         </Button>
       </div>
 

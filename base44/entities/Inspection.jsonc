@@ -1,0 +1,143 @@
+{
+  "name": "Inspection",
+  "type": "object",
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "ID del activo inspeccionado"
+    },
+    "asset_name": {
+      "type": "string",
+      "description": "Nombre del activo (cach\u00e9)"
+    },
+    "asset_code": {
+      "type": "string",
+      "description": "C\u00f3digo del activo (cach\u00e9)"
+    },
+    "plant_id": {
+      "type": "string",
+      "description": "ID de la planta"
+    },
+    "plant_name": {
+      "type": "string",
+      "description": "Nombre de la planta (cach\u00e9)"
+    },
+    "inspection_type": {
+      "type": "string",
+      "enum": [
+        "motores",
+        "bombas",
+        "tableros_electricos",
+        "sistemas_hidraulicos",
+        "equipos_produccion",
+        "seguridad_operacional",
+        "otro"
+      ],
+      "description": "Tipo de inspecci\u00f3n"
+    },
+    "inspection_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de la inspecci\u00f3n"
+    },
+    "inspector_name": {
+      "type": "string",
+      "description": "Inspector responsable"
+    },
+    "inspector_email": {
+      "type": "string",
+      "description": "Email del inspector"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "conforme",
+        "con_observaciones",
+        "no_conforme"
+      ],
+      "default": "conforme",
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "description": "Resultado de la inspecci\u00f3n"
+    },
+    "observations": {
+      "type": "string",
+      "description": "Observaciones generales"
+    },
+    "findings": {
+      "type": "string",
+      "description": "Hallazgos y acciones recomendadas"
+    },
+    "photos_url": {
+      "type": "string",
+      "description": "URL de fotograf\u00edas o evidencias"
+    }
+  },
+  "required": [
+    "asset_id",
+    "inspection_type",
+    "inspection_date",
+    "result"
+  ]
+}

@@ -174,8 +174,8 @@ export default function UsersManagement() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Usuarios</h1>
-          <p className="text-muted-foreground">Gestión de miembros por comunidad</p>
+          <h1 className="text-2xl font-bold">Usuarios y permisos</h1>
+          <p className="text-muted-foreground">Miembros, roles y accesos a la plataforma</p>
         </div>
         <Button onClick={() => setFormOpen(true)}>
           <Plus className="h-4 w-4 mr-2" /> Agregar Miembro

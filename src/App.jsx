@@ -27,6 +27,13 @@ import BudgetDashboard from '@/pages/BudgetDashboard';
 import BudgetApproval from '@/pages/BudgetApproval';
 import CommitteeMembers from '@/pages/CommitteeMembers';
 import Leads from '@/pages/Leads';
+import Plants from '@/pages/Plants';
+import Assets from '@/pages/Assets';
+import AssetDetail from '@/pages/AssetDetail';
+import Inspections from '@/pages/Inspections';
+import SpareParts from '@/pages/SpareParts';
+import Reports from '@/pages/Reports';
+import Documents from '@/pages/Documents';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -36,7 +43,7 @@ const AuthenticatedApp = () => {
       <div className="fixed inset-0 flex items-center justify-center bg-background">
         <div className="text-center">
           <div className="w-10 h-10 border-4 border-primary/30 border-t-primary rounded-full animate-spin mx-auto"></div>
-          <p className="mt-4 text-sm text-muted-foreground">Cargando Comunidad Conecta...</p>
+          <p className="mt-4 text-sm text-muted-foreground">Cargando VERTEX MAINTENANCE...</p>
         </div>
       </div>
     );
@@ -56,6 +63,13 @@ const AuthenticatedApp = () => {
       <Route path="/" element={<Landing />} />
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/plants" element={<Plants />} />
+        <Route path="/assets" element={<Assets />} />
+        <Route path="/assets/:id" element={<AssetDetail />} />
+        <Route path="/inspections" element={<Inspections />} />
+        <Route path="/spare-parts" element={<SpareParts />} />
+        <Route path="/reports" element={<Reports />} />
+        <Route path="/documents" element={<Documents />} />
         <Route path="/communities" element={<Communities />} />
         <Route path="/communities/:id" element={<CommunityDetail />} />
         <Route path="/tasks" element={<Tasks />} />

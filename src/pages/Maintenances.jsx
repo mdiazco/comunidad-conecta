@@ -121,16 +121,16 @@ export default function Maintenances() {
               </div>
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Operaciones</span>
             </div>
-            <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Mantenciones</h1>
+            <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Mantenimiento preventivo</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {maintenances.length > 0
-                ? `${maintenances.length} mantención${maintenances.length !== 1 ? 'es' : ''} registrada${maintenances.length !== 1 ? 's' : ''}`
-                : 'Planifica y automatiza las mantenciones preventivas y correctivas'}
+                ? `${maintenances.length} plan${maintenances.length !== 1 ? 'es' : ''} de mantenimiento registrado${maintenances.length !== 1 ? 's' : ''}`
+                : 'Planes por activo, frecuencias configurables y alertas de vencimiento'}
             </p>
           </div>
           {canCreate && (
             <Button onClick={handleNew} className="gap-2 shadow-sm shrink-0">
-              <Plus className="h-4 w-4" /> Nueva Mantención
+              <Plus className="h-4 w-4" /> Nuevo plan
             </Button>
           )}
         </div>
@@ -271,13 +271,13 @@ export default function Maintenances() {
             <div className="w-14 h-14 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
               <Wrench className="h-7 w-7 text-muted-foreground" />
             </div>
-            <h3 className="text-base font-semibold text-foreground">No hay mantenciones</h3>
+            <h3 className="text-base font-semibold text-foreground">No hay planes de mantenimiento</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              {hasFilters || activeTab !== 'all' ? 'Prueba con otros filtros' : 'Crea tu primera mantención para comenzar'}
+              {hasFilters || activeTab !== 'all' ? 'Prueba con otros filtros' : 'Crea tu primer plan de mantenimiento para comenzar'}
             </p>
             {!hasFilters && activeTab === 'all' && canCreate && (
               <Button onClick={handleNew} className="mt-4 gap-2">
-                <Plus className="h-4 w-4" /> Nueva Mantención
+                <Plus className="h-4 w-4" /> Nuevo plan
               </Button>
             )}
           </div>
@@ -437,7 +437,7 @@ export default function Maintenances() {
             <div className="px-5 py-3 bg-muted/20 border-t border-border flex items-center justify-between">
               <p className="text-xs text-muted-foreground">
                 Mostrando <span className="font-semibold text-foreground">{filtered.length}</span> de{' '}
-                <span className="font-semibold text-foreground">{maintenances.length}</span> mantenciones
+                <span className="font-semibold text-foreground">{maintenances.length}</span> planes
               </p>
               {counts.overdue > 0 && (
                 <span className="text-xs text-red-600 font-semibold flex items-center gap-1">

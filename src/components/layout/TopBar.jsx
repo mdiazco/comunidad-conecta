@@ -1,12 +1,11 @@
 import React from 'react';
-import { Menu, Bell, Search } from 'lucide-react';
+import { Menu, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { cn } from '@/lib/utils';
 
 const ROLE_LABELS = {
-  superadmin: 'Super Admin',
-  admin: 'Admin',
+  superadmin: 'Super Admin VERTEX365',
+  admin: 'Administrador',
   user: 'Usuario',
 };
 

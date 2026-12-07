@@ -1,0 +1,233 @@
+{
+  "name": "Asset",
+  "type": "object",
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "C\u00f3digo \u00fanico del activo (ej. TC-PL1-MOT-001)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre del equipo"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "motores",
+        "bombas",
+        "compresores",
+        "tableros_electricos",
+        "sistemas_hidraulicos",
+        "equipos_produccion",
+        "calderas",
+        "transportadores",
+        "hvac",
+        "instrumentacion",
+        "otro"
+      ],
+      "description": "Categor\u00eda del activo"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Marca"
+    },
+    "model": {
+      "type": "string",
+      "description": "Modelo"
+    },
+    "serial_number": {
+      "type": "string",
+      "description": "N\u00famero de serie"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "Fabricante"
+    },
+    "supplier_name": {
+      "type": "string",
+      "description": "Proveedor de adquisici\u00f3n"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "ID de la empresa"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Nombre de la empresa (cach\u00e9)"
+    },
+    "plant_id": {
+      "type": "string",
+      "description": "ID de la planta"
+    },
+    "plant_name": {
+      "type": "string",
+      "description": "Nombre de la planta (cach\u00e9)"
+    },
+    "area": {
+      "type": "string",
+      "description": "\u00c1rea dentro de la planta"
+    },
+    "production_line": {
+      "type": "string",
+      "description": "L\u00ednea productiva"
+    },
+    "location": {
+      "type": "string",
+      "description": "Ubicaci\u00f3n espec\u00edfica dentro de la planta"
+    },
+    "acquisition_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de adquisici\u00f3n"
+    },
+    "installation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Fecha de instalaci\u00f3n"
+    },
+    "responsible_name": {
+      "type": "string",
+      "description": "Responsable del activo"
+    },
+    "responsible_email": {
+      "type": "string",
+      "description": "Email del responsable"
+    },
+    "criticality": {
+      "type": "string",
+      "enum": [
+        "critica",
+        "alta",
+        "media",
+        "baja"
+      ],
+      "default": "media",
+      "enumColors": [
+        "red",
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "description": "Criticidad operacional"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "operativo",
+        "en_mantenimiento",
+        "fuera_de_servicio",
+        "en_observacion",
+        "dado_de_baja"
+      ],
+      "default": "operativo",
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "blue",
+        "gray"
+      ],
+      "description": "Estado operacional"
+    },
+    "maintenance_frequency": {
+      "type": "string",
+      "enum": [
+        "diaria",
+        "semanal",
+        "quincenal",
+        "mensual",
+        "trimestral",
+        "semestral",
+        "anual",
+        "por_horas",
+        "por_ciclos"
+      ],
+      "description": "Frecuencia de mantenimiento"
+    },
+    "last_maintenance_date": {
+      "type": "string",
+      "format": "date",
+      "description": "\u00daltima mantenci\u00f3n registrada"
+    },
+    "next_maintenance_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Pr\u00f3xima mantenci\u00f3n programada"
+    },
+    "manual_url": {
+      "type": "string",
+      "description": "URL del manual t\u00e9cnico"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL de fotograf\u00eda del activo"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observaciones t\u00e9cnicas"
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "category"
+  ]
+}

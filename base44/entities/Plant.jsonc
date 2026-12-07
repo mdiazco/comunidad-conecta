@@ -1,0 +1,135 @@
+{
+  "name": "Plant",
+  "type": "object",
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "company_id": {
+      "type": "string",
+      "description": "ID de la empresa"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Nombre de la empresa (cach\u00e9)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre de la planta o instalaci\u00f3n"
+    },
+    "code": {
+      "type": "string",
+      "description": "C\u00f3digo \u00fanico de la planta (ej. PL-01)"
+    },
+    "address": {
+      "type": "string",
+      "description": "Direcci\u00f3n"
+    },
+    "region": {
+      "type": "string",
+      "description": "Regi\u00f3n"
+    },
+    "comuna": {
+      "type": "string",
+      "description": "Comuna"
+    },
+    "manager_name": {
+      "type": "string",
+      "description": "Jefe de planta"
+    },
+    "manager_email": {
+      "type": "string",
+      "description": "Email del jefe de planta"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n de la instalaci\u00f3n"
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\u00c1reas de la planta"
+    },
+    "production_lines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "L\u00edneas productivas"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active",
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "description": "Estado de la planta"
+    }
+  },
+  "required": [
+    "name",
+    "code"
+  ]
+}

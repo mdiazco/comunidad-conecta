@@ -1,303 +1,294 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { Navigate } from 'react-router-dom';
-import { Building2, ClipboardList, Users, Shield, ChevronRight, CheckCircle2, Bell, FileText, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import {
+  Factory, Boxes, ClipboardList, CalendarClock, ClipboardCheck, Package,
+  BarChart3, ArrowRight, CheckCircle2, ShieldCheck, Smartphone, Gauge, Wrench, QrCode
+} from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import LeadForm from '@/components/leads/LeadForm';
 
-const features = [
-  {
-    title: 'Gestión Multi-Comunidad',
-    desc: 'Centraliza de contis y gestiscuón multi-comunidad.',
-    imgSrc: 'https://media.base44.com/images/public/69be92d9b179f726fbced205/5abd15778_generated_image.png',
-    imgStyle: { objectPosition: '0% 0%', width: '60px', height: '60px' },
-    icon: Building2,
-  },
-  {
-    title: 'Tareas Operativas',
-    desc: 'Crea, asigna y hace seguimiento de tareas preventivas y operativas.',
-    icon: ClipboardList,
-  },
-  {
-    title: 'Procedimientos y Evidencias',
-    desc: 'Documenta procesos operativos con flujos, adjuntos PDF y registro versionado de evidencias.',
-    icon: FileText,
-  },
-  {
-    title: 'Roles y Permisos',
-    desc: 'Comité, administrador, equipo operativo: cada rol ve y hace exactamente lo que le corresponde.',
-    icon: Users,
-  },
-  {
-    title: 'Notificaciones en Tiempo Real',
-    desc: 'Alertas automáticas de tareas asignadas, vencimientos y observaciones del comité.',
-    icon: Bell,
-  },
-  {
-    title: 'Trazabilidad y Auditoría',
-    desc: 'Registro completo de cada acción para transparencia total ante el comité y la administración.',
-    icon: Shield,
-  },
+const modules = [
+  { icon: Factory, title: 'Plantas e instalaciones', desc: 'Jerarquía empresa → planta → área → línea productiva, con responsables y equipos asignados.' },
+  { icon: Boxes, title: 'Activos y equipos', desc: 'Ficha técnica completa, criticidad, documentación y código QR individual por activo.' },
+  { icon: ClipboardList, title: 'Órdenes de trabajo', desc: 'Solicitud, aprobación, asignación, ejecución y cierre con trazabilidad de cada transición.' },
+  { icon: CalendarClock, title: 'Mantenimiento preventivo', desc: 'Planes por activo, frecuencias configurables, calendario y alertas de vencimiento.' },
+  { icon: ClipboardCheck, title: 'Inspecciones', desc: 'Registro conforme / no conforme con observaciones, hallazgos y evidencias.' },
+  { icon: Package, title: 'Repuestos e inventario', desc: 'Stock actual y mínimo, ubicación, costos y alertas de reposición.' },
 ];
 
-const featureIcons = [Building2, ClipboardList, FileText, Users, Bell, Shield];
-
-const workflow = [
-  { step: '01', label: 'Crea la comunidad', desc: 'Crea ma comunidad de la comunidad, tarea fanátra la communido y atenita.' },
-  { step: '02', label: 'Invita a tu equipo', desc: 'Invita dinamizacia tu equipo, inviti so dicommandos, con todas sa tareas, Inteligramente antonnies.' },
-  { step: '03', label: 'Gestiona tareas', desc: 'Crea, asigna y ejecuta con seguimiento en tiempo real.' },
-  { step: '04', label: 'Registra evidencias', desc: 'Registra aurnota y comerc a registrar avidencias, erivaación asidencias, treo, alesutes documentos y traces.' },
+const steps = [
+  { n: '01', title: 'Estructura tu operación', desc: 'Registra empresas, plantas, áreas y líneas productivas.' },
+  { n: '02', title: 'Levanta tus activos', desc: 'Carga equipos, criticidad y documentación técnica. Cada activo obtiene su QR.' },
+  { n: '03', title: 'Opera el mantenimiento', desc: 'Programa preventivos, registra fallas, ejecuta inspecciones y órdenes de trabajo.' },
+  { n: '04', title: 'Mide y decide', desc: 'Indicadores reales de disponibilidad, cumplimiento y carga operacional.' },
 ];
 
 export default function Landing() {
   const { isAuthenticated, isLoadingAuth } = useAuth();
   const handleLogin = () => base44.auth.redirectToLogin('/dashboard');
 
-  // Si el usuario ya tiene sesión (ej. tras aceptar invitación), ir al panel
   if (!isLoadingAuth && isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }
 
   return (
-    <div className="min-h-screen font-inter" style={{ background: '#F0F4FF' }}>
+    <div className="min-h-screen bg-background font-inter">
 
       {/* HEADER */}
-      <header className="fixed top-0 left-0 right-0 z-50" style={{ background: 'rgba(240,244,255,0.92)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #E0E8FF' }}>
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center">
-            <img src="https://media.base44.com/images/public/69be92d9b179f726fbced205/cf2a70525_lgcomunidad.png" alt="Comunidad Conecta" className="h-16 w-auto object-contain" />
+      <header className="fixed top-0 left-0 right-0 z-50 bg-card/90 backdrop-blur-md border-b border-border">
+        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 w-9 rounded-lg bg-primary grid place-items-center">
+              <span className="text-primary-foreground font-extrabold text-base leading-none">V</span>
+            </div>
+            <div className="leading-none">
+              <p className="text-[13px] font-extrabold tracking-[0.18em] text-foreground">VERTEX</p>
+              <p className="text-[9px] tracking-[0.24em] text-muted-foreground mt-1">MAINTENANCE</p>
+            </div>
           </div>
 
-          {/* Nav links */}
           <nav className="hidden md:flex items-center gap-7">
-            <a href="#inicio" className="text-sm font-semibold tracking-wide uppercase transition-colors hover:text-blue-600" style={{ color: '#0A0A2E' }}>Inicio</a>
-            <a href="#features" className="text-sm font-semibold tracking-wide uppercase transition-colors hover:text-blue-600" style={{ color: '#0A0A2E' }}>Funcionalidades</a>
-            <a href="#como-funciona" className="text-sm font-semibold tracking-wide uppercase transition-colors hover:text-blue-600" style={{ color: '#0A0A2E' }}>¿Cómo Funciona?</a>
-            <a href="#comunidad" className="text-sm font-semibold tracking-wide uppercase transition-colors hover:text-blue-600" style={{ color: '#0A0A2E' }}>Comunidad</a>
-            <a href="#contacto" className="text-sm font-semibold tracking-wide uppercase transition-colors hover:text-blue-600" style={{ color: '#0A0A2E' }}>Contacto</a>
+            {[['#plataforma', 'Plataforma'], ['#modulos', 'Módulos'], ['#como-funciona', 'Cómo funciona'], ['#contacto', 'Contacto']].map(([href, label]) => (
+              <a key={href} href={href} className="text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors">
+                {label}
+              </a>
+            ))}
           </nav>
 
           <button
             onClick={handleLogin}
-            className="font-bold px-5 py-2 rounded-full text-sm text-white transition-all"
-            style={{ background: '#0055FF' }}
+            className="font-semibold px-5 py-2 rounded-lg text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
           >
-            Ingreso
+            Ingresar
           </button>
         </div>
       </header>
 
-      {/* ── HERO ── */}
-      <section id="inicio" className="pt-20 pb-0 overflow-hidden" style={{ background: '#F0F4FF' }}>
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center min-h-[480px]">
-          {/* Left text */}
-          <div className="py-16">
-            <h1 className="font-extrabold leading-tight mb-4" style={{ fontSize: '2.6rem', color: '#0A0A2E' }}>
-              Conecta tu comunidad.<br />
-              <span style={{ color: '#0055FF' }}>Gestiona sin fricciones.</span>
-            </h1>
-            <p className="text-base mb-8 leading-relaxed max-w-md" style={{ color: '#444466' }}>
-              Centraliza la administración de edificios y condominios: tareas, procedimientos, evidencias y comunicación entre equipo y comité, en un solo lugar.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={handleLogin}
-                className="font-bold px-7 py-3 rounded-full text-white flex items-center gap-2 transition-all shadow-lg"
-                style={{ background: '#0055FF', boxShadow: '0 8px 24px rgba(0,85,255,0.35)' }}
-              >
-                Ingreso a la plataforma <ChevronRight className="w-4 h-4" />
-              </button>
-              <a
-                href="#features"
-                className="font-semibold px-7 py-3 rounded-full transition-all border"
-                style={{ background: 'white', color: '#0A0A2E', border: '1.5px solid #D0DBFF' }}
-              >
-                Conocer más
-              </a>
-            </div>
-
-            {/* Floating key labels */}
-            <div className="flex flex-wrap gap-2 mt-8">
-              {['Multi-tenant', 'Rol-based', 'Trazable', 'Evidencias', 'Welcome Home'].map(label => (
-                <span
-                  key={label}
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg"
-                  style={{ background: 'white', color: '#0055FF', border: '1.5px solid #D0DBFF', boxShadow: '0 2px 8px rgba(0,85,255,0.08)' }}
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right isometric illustration */}
-          <div className="flex items-center justify-center">
-            <img
-              src="https://media.base44.com/images/public/69be92d9b179f726fbced205/781cc4356_generated_image.png"
-              alt="Isometric platform illustration"
-              className="w-full max-w-lg object-contain"
-              style={{ maxHeight: '480px' }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── FEATURES ── */}
-      <section id="features" className="py-20 px-6" style={{ background: 'white' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-bold text-4xl mb-3" style={{ color: '#0A0A2E' }}>Todo lo que necesitas para operar</h2>
-            <p className="text-base" style={{ color: '#6B7280' }}>Funcionalidades diseñadas para el día a día de administradores y equipos operativos.</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {features.map((f, i) => {
-              const Icon = featureIcons[i];
-              return (
-                <div
-                  key={f.title}
-                  className="rounded-2xl p-6 flex flex-col gap-3 relative overflow-hidden"
-                  style={{ background: '#F8FAFF', border: '1.5px solid #E0E8FF', boxShadow: '0 2px 12px rgba(0,85,255,0.06)' }}
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <h3 className="font-bold text-base leading-snug mb-1.5" style={{ color: '#0A0A2E' }}>{f.title}</h3>
-                      <p className="text-sm leading-relaxed" style={{ color: '#6B7280' }}>{f.desc}</p>
-                    </div>
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ml-3"
-                      style={{ background: '#EEF3FF', border: '1.5px solid #D0DBFF' }}
-                    >
-                      <Icon className="w-5 h-5" style={{ color: '#0055FF' }} />
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── HOW IT WORKS ── */}
-      <section id="como-funciona" className="py-20 px-6 relative overflow-hidden" style={{ background: '#F0F4FF' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-bold text-4xl mb-3" style={{ color: '#0A0A2E' }}>¿Cómo funciona?</h2>
-            <p className="text-base" style={{ color: '#6B7280' }}>Comienza en minutos con un flujo simple y estructurado.</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            {/* Steps list */}
-            <div className="space-y-8">
-              {workflow.map((w, i) => (
-                <div key={w.step} className="flex gap-5 items-start">
-                  <div
-                    className="text-3xl font-extrabold shrink-0 leading-none"
-                    style={{ color: '#0055FF', minWidth: '48px' }}
-                  >
-                    {w.step}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-base mb-1" style={{ color: '#0A0A2E' }}>{w.label}</h4>
-                    <p className="text-sm" style={{ color: '#6B7280' }}>{w.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Staircase illustration */}
-            <div className="flex items-center justify-center">
-              <img
-                src="https://media.base44.com/images/public/69be92d9b179f726fbced205/20867d657_generated_image.png"
-                alt="Staircase workflow illustration"
-                className="w-full max-w-md object-contain"
-                style={{ maxHeight: '400px' }}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA ── */}
-      <section className="py-16 px-6">
-        <div className="max-w-2xl mx-auto">
-          <div
-            className="rounded-3xl p-10 text-center text-white"
-            style={{
-              background: '#0055FF',
-              boxShadow: '0 16px 48px rgba(0,85,255,0.35)',
-            }}
-          >
-            <h2 className="font-bold text-3xl mb-3">Listo para conectar tu comunidad</h2>
-            <p className="text-blue-100 text-base mb-7 leading-relaxed">
-              Centraliza la administración de edificios y condominios: tareas, procedimientos.
-            </p>
-            <button
-              onClick={handleLogin}
-              className="font-bold px-8 py-3 rounded-full text-sm transition-all"
-              style={{ background: 'white', color: '#0055FF', boxShadow: '0 4px 16px rgba(0,0,0,0.15)' }}
-            >
-              Ingreso a la plataforma
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CONTACTO / REGISTRO ── */}
-      <section id="contacto" className="py-20 px-6" style={{ background: 'white' }}>
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            {/* Texto */}
+      {/* HERO */}
+      <section id="plataforma" className="pt-16">
+        <div className="bg-primary text-primary-foreground relative overflow-hidden">
+          <div className="absolute inset-0 bg-grid opacity-60" />
+          <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white/5" />
+          <div className="relative max-w-6xl mx-auto px-5 py-16 lg:py-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
             <div>
-              <h2 className="font-bold text-4xl mb-3" style={{ color: '#0A0A2E' }}>Solicita tu acceso</h2>
-              <p className="text-base mb-6 leading-relaxed" style={{ color: '#6B7280' }}>
-                Déjanos tus datos y un asesor de Comunidad Conecta te contactará para habilitar tu comunidad en la plataforma.
+              <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 bg-white/10 border border-white/15 rounded-full px-3 py-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                SaaS de mantenimiento industrial
+              </span>
+              <h1 className="mt-5 text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.1] text-balance">
+                Centraliza, controla y optimiza el mantenimiento de tus activos industriales.
+              </h1>
+              <p className="mt-5 text-[15px] leading-relaxed text-white/70 max-w-xl">
+                Activos, órdenes de trabajo, mantenimiento preventivo y correctivo, inspecciones,
+                contratistas e indicadores en una sola plataforma multiempresa.
               </p>
-              <ul className="space-y-3">
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <button
+                  onClick={handleLogin}
+                  className="font-semibold px-6 py-3 rounded-lg bg-white text-primary hover:bg-white/90 transition-colors flex items-center gap-2"
+                >
+                  Ingresar a la plataforma <ArrowRight className="h-4 w-4" />
+                </button>
+                <a
+                  href="#contacto"
+                  className="font-semibold px-6 py-3 rounded-lg border border-white/25 text-white hover:bg-white/10 transition-colors"
+                >
+                  Solicitar una demo
+                </a>
+              </div>
+
+              <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
                 {[
-                  'Configuración asistida de tu comunidad',
-                  'Capacitación del equipo y comité',
-                  'Soporte durante el primer mes',
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm" style={{ color: '#444466' }}>
-                    <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: '#0055FF' }} />
-                    {item}
-                  </li>
+                  { icon: ShieldCheck, label: 'Trazabilidad completa' },
+                  { icon: Gauge, label: 'Indicadores reales' },
+                  { icon: Smartphone, label: 'Operación móvil' },
+                  { icon: QrCode, label: 'QR por activo' },
+                ].map(({ icon: Icon, label }) => (
+                  <span key={label} className="flex items-center gap-2 text-[12px] text-white/65">
+                    <Icon className="h-4 w-4" /> {label}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
 
-            {/* Formulario */}
-            <div
-              className="rounded-3xl p-8"
-              style={{ background: '#F8FAFF', border: '1.5px solid #E0E8FF', boxShadow: '0 12px 40px rgba(0,85,255,0.1)' }}
-            >
-              <h3 className="font-bold text-xl mb-1" style={{ color: '#0A0A2E' }}>Formulario de registro</h3>
-              <p className="text-sm mb-5" style={{ color: '#6B7280' }}>Completa tus datos para comenzar.</p>
-              <LeadForm />
+            {/* Panel operacional */}
+            <div className="relative">
+              <div className="rounded-2xl bg-card border border-white/10 shadow-2xl overflow-hidden text-foreground">
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-muted/40">
+                  <div className="flex items-center gap-2">
+                    <Wrench className="h-4 w-4 text-primary" />
+                    <span className="text-xs font-semibold">Panel operacional</span>
+                  </div>
+                  <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">
+                    En línea
+                  </span>
+                </div>
+                <div className="p-5 space-y-4">
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {[
+                      { k: 'Activos', v: '1.248', t: 'text-foreground' },
+                      { k: 'OT abiertas', v: '37', t: 'text-primary' },
+                      { k: 'Vencidas', v: '5', t: 'text-destructive' },
+                    ].map(s => (
+                      <div key={s.k} className="rounded-lg border border-border bg-background p-3">
+                        <p className={`text-xl font-extrabold tabular-nums ${s.t}`}>{s.v}</p>
+                        <p className="text-[10px] text-muted-foreground mt-0.5">{s.k}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="rounded-lg border border-border p-3">
+                    <div className="flex items-center justify-between mb-2.5">
+                      <span className="text-[11px] font-semibold text-muted-foreground">Cumplimiento preventivo</span>
+                      <span className="text-[11px] font-bold text-emerald-600">92%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-muted overflow-hidden">
+                      <div className="h-full w-[92%] rounded-full bg-emerald-500" />
+                    </div>
+                    <div className="mt-3 space-y-2">
+                      {[
+                        { n: 'Línea 1 · Extrusora', s: 'Programado', c: 'text-blue-700 bg-blue-50 border-blue-200' },
+                        { n: 'Línea 2 · Compresor', s: 'En ejecución', c: 'text-amber-700 bg-amber-50 border-amber-200' },
+                        { n: 'Planta 1 · Tablero', s: 'Vencido', c: 'text-red-700 bg-red-50 border-red-200' },
+                      ].map(r => (
+                        <div key={r.n} className="flex items-center justify-between text-[11px]">
+                          <span className="text-muted-foreground truncate pr-2">{r.n}</span>
+                          <span className={`shrink-0 border rounded-full px-2 py-0.5 font-semibold ${r.c}`}>{r.s}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex items-end gap-1.5 h-16">
+                    {[38, 52, 45, 68, 60, 78, 72, 88, 64, 92, 80, 96].map((h, i) => (
+                      <div key={i} className="flex-1 rounded-t bg-primary/20" style={{ height: `${h}%` }}>
+                        <div className="w-full rounded-t bg-primary/70" style={{ height: '60%', marginTop: '40%' }} />
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-muted-foreground text-center">Evolución de órdenes de trabajo</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer className="py-12 px-6 relative overflow-hidden" style={{ background: '#F0F4FF' }}>
-        <div className="max-w-6xl mx-auto relative">
-          {/* Footer isometric scene */}
-          <div className="flex justify-center mb-6">
-            <img
-              src="https://media.base44.com/images/public/69be92d9b179f726fbced205/a860bfa79_generated_image.png"
-              alt="Footer illustration"
-              className="w-full max-w-lg object-contain"
-              style={{ maxHeight: '180px' }}
-            />
+      {/* MODULOS */}
+      <section id="modulos" className="py-20 px-5 bg-card">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary mb-2">Módulos</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+              Todo el ciclo de vida de tus activos, en un solo sistema
+            </h2>
+            <p className="text-[15px] text-muted-foreground mt-3">
+              Diseñado para plantas industriales y manufactureras que necesitan control operacional real.
+            </p>
           </div>
-          <div className="text-center">
-            <div className="flex items-center justify-center mb-2">
-              <img src="https://media.base44.com/images/public/69be92d9b179f726fbced205/cf2a70525_lgcomunidad.png" alt="Comunidad Conecta" className="h-14 w-auto object-contain" />
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {modules.map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="rounded-xl border border-border bg-background p-5 hover:shadow-md transition-shadow">
+                <div className="h-10 w-10 rounded-lg bg-primary/10 grid place-items-center mb-3">
+                  <Icon className="h-5 w-5 text-primary" />
+                </div>
+                <h3 className="font-bold text-[15px] text-foreground">{title}</h3>
+                <p className="text-[13px] text-muted-foreground mt-1.5 leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* COMO FUNCIONA */}
+      <section id="como-funciona" className="py-20 px-5 bg-background bg-grid-dark">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary mb-2">Implementación</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">De la planilla al control operacional</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {steps.map(s => (
+              <div key={s.n} className="rounded-xl border border-border bg-card p-5">
+                <span className="text-2xl font-extrabold text-primary/25">{s.n}</span>
+                <h3 className="font-bold text-[15px] text-foreground mt-2">{s.title}</h3>
+                <p className="text-[13px] text-muted-foreground mt-1.5 leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INDICADORES */}
+      <section className="py-16 px-5 bg-primary text-primary-foreground relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid opacity-40" />
+        <div className="relative max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            { icon: BarChart3, title: 'MTTR y disponibilidad', desc: 'Calculados con tu historial real de órdenes y activos.' },
+            { icon: CalendarClock, title: 'Cumplimiento preventivo', desc: 'Programado versus ejecutado, por planta y período.' },
+            { icon: ClipboardCheck, title: 'Inspecciones trazables', desc: 'Cada hallazgo queda asociado a su activo y responsable.' },
+            { icon: Package, title: 'Inventario bajo control', desc: 'Alertas de stock mínimo y valorización de bodega.' },
+          ].map(({ icon: Icon, title, desc }) => (
+            <div key={title}>
+              <Icon className="h-5 w-5 text-white/70 mb-3" />
+              <h3 className="font-bold text-[15px]">{title}</h3>
+              <p className="text-[13px] text-white/60 mt-1.5 leading-relaxed">{desc}</p>
             </div>
-            <p className="text-sm" style={{ color: '#6B7280' }}>Plataforma de gestión residencial · {new Date().getFullYear()}</p>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACTO */}
+      <section id="contacto" className="py-20 px-5 bg-card">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary mb-2">Acceso</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">Solicita tu acceso</h2>
+            <p className="text-[15px] text-muted-foreground mt-3 leading-relaxed">
+              Déjanos tus datos y el equipo de VERTEX365 te contactará para habilitar tu empresa y
+              configurar tus plantas y activos.
+            </p>
+            <ul className="mt-7 space-y-3">
+              {[
+                'Configuración asistida de plantas y activos',
+                'Carga inicial de equipos y documentación técnica',
+                'Capacitación de supervisores y técnicos',
+              ].map(item => (
+                <li key={item} className="flex items-start gap-3 text-[14px] text-foreground">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-primary mt-0.5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <div className="rounded-2xl border border-border bg-background p-7 shadow-sm">
+            <h3 className="font-bold text-lg text-foreground">Formulario de contacto</h3>
+            <p className="text-sm text-muted-foreground mb-5">Completa tus datos para comenzar.</p>
+            <LeadForm />
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-10 px-5 bg-sidebar text-white">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <div className="h-8 w-8 rounded-lg bg-white/10 border border-white/15 grid place-items-center">
+              <span className="text-white font-extrabold text-sm leading-none">V</span>
+            </div>
+            <div className="leading-none">
+              <p className="text-[12px] font-extrabold tracking-[0.18em]">VERTEX</p>
+              <p className="text-[8px] tracking-[0.24em] text-white/50 mt-1">MAINTENANCE</p>
+            </div>
+          </div>
+          <p className="text-xs text-white/50 text-center">
+            © {new Date().getFullYear()} VERTEX365 · Plataforma de mantenimiento industrial
+          </p>
+          <button onClick={handleLogin} className="text-xs font-semibold text-white/80 hover:text-white">
+            Ingresar
+          </button>
         </div>
       </footer>
 

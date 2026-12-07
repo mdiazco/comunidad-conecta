@@ -150,11 +150,11 @@ export default function Tasks() {
               </div>
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Gestión</span>
             </div>
-            <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Tareas</h1>
+            <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Órdenes de trabajo</h1>
             <p className="text-sm text-muted-foreground mt-1">
               {visibleTasks.length > 0
-                ? `${visibleTasks.length} tarea${visibleTasks.length !== 1 ? 's' : ''} en el sistema`
-                : 'Gestiona reparaciones, mantenciones y tareas administrativas'}
+                ? `${visibleTasks.length} orden${visibleTasks.length !== 1 ? 'es' : ''} de trabajo en el sistema`
+                : 'Solicitud, ejecución y cierre de trabajos de mantenimiento'}
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -183,7 +183,7 @@ export default function Tasks() {
             </div>
             {canCreate && (
               <Button onClick={() => setFormOpen(true)} className="gap-2 shadow-sm">
-                <Plus className="h-4 w-4" /> Nueva Tarea
+                <Plus className="h-4 w-4" /> Nueva orden
               </Button>
             )}
           </div>
@@ -260,7 +260,7 @@ export default function Tasks() {
           <div className="relative min-w-[180px] max-w-xs flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <Input
-              placeholder="Buscar tarea..."
+              placeholder="Buscar orden de trabajo..."
               className="pl-8 h-8 text-sm bg-background"
               value={search}
               onChange={e => setSearch(e.target.value)}
@@ -346,13 +346,13 @@ export default function Tasks() {
             <div className="w-14 h-14 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
               <ClipboardList className="h-7 w-7 text-muted-foreground" />
             </div>
-            <h3 className="text-base font-semibold text-foreground">No hay tareas</h3>
+            <h3 className="text-base font-semibold text-foreground">No hay órdenes de trabajo</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              {hasFilters || activeTab !== 'all' ? 'Prueba con otros filtros' : 'Crea tu primera tarea para comenzar'}
+              {hasFilters || activeTab !== 'all' ? 'Prueba con otros filtros' : 'Crea tu primera orden de trabajo para comenzar'}
             </p>
             {!hasFilters && activeTab === 'all' && canCreate && (
               <Button onClick={() => setFormOpen(true)} className="mt-4 gap-2">
-                <Plus className="h-4 w-4" /> Nueva Tarea
+                <Plus className="h-4 w-4" /> Nueva orden
               </Button>
             )}
           </div>
@@ -514,7 +514,7 @@ export default function Tasks() {
             <div className="px-6 py-3 bg-muted/20 border-t border-border flex items-center justify-between">
               <p className="text-xs text-muted-foreground">
                 <span className="font-semibold text-foreground">{filtered.length}</span> de{' '}
-                <span className="font-semibold text-foreground">{visibleTasks.length}</span> tareas
+                <span className="font-semibold text-foreground">{visibleTasks.length}</span> órdenes
               </p>
               {counts.overdue > 0 && (
                 <span className="text-xs text-red-600 font-semibold flex items-center gap-1.5">

@@ -47,7 +47,7 @@ export default async function(req) {
       for (const to of recipients) {
         await base44.asServiceRole.integrations.Core.SendEmail({
           to,
-          subject: 'Nuevo registro de interesado en Comunidad Conecta',
+          subject: 'Nuevo registro de interesado en VERTEX MAINTENANCE',
           text:
             'Se ha registrado un nuevo interesado en la plataforma:\n\n' +
             'Nombre: ' + full_name + '\n' +

@@ -1,0 +1,113 @@
+{
+  "name": "Company",
+  "type": "object",
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Raz\u00f3n social de la empresa"
+    },
+    "rut": {
+      "type": "string",
+      "description": "RUT de la empresa"
+    },
+    "industry": {
+      "type": "string",
+      "description": "Rubro o industria"
+    },
+    "contact_name": {
+      "type": "string",
+      "description": "Nombre del contacto principal"
+    },
+    "contact_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email de contacto"
+    },
+    "contact_phone": {
+      "type": "string",
+      "description": "Tel\u00e9fono de contacto"
+    },
+    "address": {
+      "type": "string",
+      "description": "Direcci\u00f3n casa matriz"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n de la empresa"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active",
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "description": "Estado de la empresa"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}
