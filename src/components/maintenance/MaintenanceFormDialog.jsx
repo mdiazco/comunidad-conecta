@@ -238,9 +238,9 @@ export default function MaintenanceFormDialog({ open, onOpenChange, maintenance 
 
           {/* Comunidad */}
           <div className="space-y-1.5">
-            <Label>Comunidad <span className="text-red-500">*</span></Label>
+            <Label>Instalación / Planta <span className="text-red-500">*</span></Label>
             <Select value={form.community_id} onValueChange={v => set('community_id', v)}>
-              <SelectTrigger><SelectValue placeholder="Selecciona comunidad" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder="Selecciona instalación" /></SelectTrigger>
               <SelectContent>{communities.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent>
             </Select>
           </div>

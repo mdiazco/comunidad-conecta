@@ -86,9 +86,9 @@ export default function TaskFormDialog({ open, onOpenChange, task, communityId }
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label>Comunidad *</Label>
+            <Label>Instalación / Planta *</Label>
             <Select value={form.community_id} onValueChange={v => set('community_id', v)}>
-              <SelectTrigger><SelectValue placeholder="Seleccionar comunidad" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder="Seleccionar instalación" /></SelectTrigger>
               <SelectContent>
                 {communities.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
               </SelectContent>
