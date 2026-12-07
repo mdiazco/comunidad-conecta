@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import ProcedureFormDialog from '@/components/procedures/ProcedureFormDialog';
+import ProcedureDetailDialog from '@/components/procedures/ProcedureDetailDialog';
 import { isSuperAdmin } from '@/lib/permissions';
 
 const CLASS_COLORS = {
@@ -24,6 +25,7 @@ export default function Procedures() {
   const { user } = useOutletContext();
   const [search, setSearch] = useState('');
   const [formOpen, setFormOpen] = useState(false);
+  const [selected, setSelected] = useState(null);
   const [typeFilter, setTypeFilter] = useState('all');
 
   const { data: procedures = [], isLoading } = useQuery({
@@ -75,22 +77,23 @@ export default function Procedures() {
         </TabsList>
 
         <TabsContent value="all" className="mt-4">
-          <ProcedureGrid procedures={filtered} communityMap={communityMap} />
+          <ProcedureGrid procedures={filtered} communityMap={communityMap} onSelect={setSelected} />
         </TabsContent>
         <TabsContent value="documents" className="mt-4">
-          <ProcedureGrid procedures={documents} communityMap={communityMap} />
+          <ProcedureGrid procedures={documents} communityMap={communityMap} onSelect={setSelected} />
         </TabsContent>
         <TabsContent value="flows" className="mt-4">
-          <ProcedureGrid procedures={flows} communityMap={communityMap} />
+          <ProcedureGrid procedures={flows} communityMap={communityMap} onSelect={setSelected} />
         </TabsContent>
       </Tabs>
 
       <ProcedureFormDialog open={formOpen} onOpenChange={setFormOpen} />
+      <ProcedureDetailDialog procedure={selected} open={!!selected} onOpenChange={(v) => !v && setSelected(null)} />
     </div>
   );
 }
 
-function ProcedureGrid({ procedures, communityMap }) {
+function ProcedureGrid({ procedures, communityMap, onSelect }) {
   if (procedures.length === 0) {
     return (
       <Card className="p-12 text-center">
@@ -102,7 +105,7 @@ function ProcedureGrid({ procedures, communityMap }) {
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
       {procedures.map(p => (
-        <Card key={p.id} className="p-4 hover:shadow-md transition-shadow">
+        <Card key={p.id} onClick={() => onSelect(p)} className="p-4 hover:shadow-md transition-shadow cursor-pointer">
           <div className="flex items-start justify-between mb-2">
             <Badge variant="secondary" className={`capitalize ${CLASS_COLORS[p.classification] || ''}`}>
               {p.classification}
@@ -115,13 +118,16 @@ function ProcedureGrid({ procedures, communityMap }) {
           {p.description && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{p.description}</p>}
           <p className="text-xs text-muted-foreground mt-2">{communityMap[p.community_id] || ''}</p>
           {p.file_url && (
-            <a href={p.file_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-primary mt-2 hover:underline">
+            <a href={p.file_url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} className="inline-flex items-center gap-1 text-xs text-primary mt-2 hover:underline">
               <ExternalLink className="h-3 w-3" /> Ver documento
             </a>
           )}
           {p.flow_steps && p.flow_steps.length > 0 && (
             <p className="text-xs text-muted-foreground mt-2">{p.flow_steps.length} pasos</p>
           )}
+          <p className="text-xs font-medium text-primary mt-3 inline-flex items-center gap-1">
+            Ver detalle <ArrowRight className="h-3 w-3" />
+          </p>
         </Card>
       ))}
     </div>

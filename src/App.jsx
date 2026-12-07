@@ -34,6 +34,7 @@ import Inspections from '@/pages/Inspections';
 import SpareParts from '@/pages/SpareParts';
 import Reports from '@/pages/Reports';
 import Documents from '@/pages/Documents';
+import Procedures from '@/pages/Procedures';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -70,6 +71,7 @@ const AuthenticatedApp = () => {
         <Route path="/spare-parts" element={<SpareParts />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/documents" element={<Documents />} />
+        <Route path="/procedures" element={<Procedures />} />
         <Route path="/communities" element={<Communities />} />
         <Route path="/communities/:id" element={<CommunityDetail />} />
         <Route path="/tasks" element={<Tasks />} />
