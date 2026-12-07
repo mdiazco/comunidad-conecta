@@ -71,11 +71,11 @@ export default function Communities() {
 
   const isPlatformAdmin = user?.role === 'admin' || user?.role === 'superadmin';
   // Crear comunidad: admin de plataforma o rol RBAC con permiso de crear en el módulo comunidad
-  const canCreate = isPlatformAdmin || (rbac ? rbac.can('comunidad', 'crear') : false);
-  const canEdit   = rbac ? rbac.can('comunidad', 'editar') : true;
+  const canCreate = isPlatformAdmin || (rbac ? rbac.can('plantas', 'crear') : false);
+  const canEdit   = rbac ? rbac.can('plantas', 'editar') : true;
 
   return (
-    <PermissionGate can={rbac ? rbac.canView('comunidad') : true} showBlocked>
+    <PermissionGate can={rbac ? rbac.canView('plantas') : true} showBlocked>
       <div className="space-y-8 animate-in fade-in duration-300">
 
         {/* Header */}

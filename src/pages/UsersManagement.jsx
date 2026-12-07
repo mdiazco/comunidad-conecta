@@ -12,14 +12,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { isSuperAdmin } from '@/lib/permissions';
-
-// Mapeo entre rol de comunidad y nombre de rol RBAC
-const COMMUNITY_ROLE_TO_RBAC = {
-  administrador: 'Administrador',
-  equipo: 'Equipo Administrador',
-  comite: 'Comité',
-  operativo: 'Mayordomo / Operativo',
-};
+import { COMMUNITY_ROLE_TO_RBAC, ROLE_META, ROLE_OPTIONS, roleLabel } from '@/lib/roles';
+import RoleAccessCard from '@/components/users/RoleAccessCard';
 
 export default function UsersManagement() {
   const { user, rbac } = useOutletContext();
@@ -163,13 +157,6 @@ export default function UsersManagement() {
     setFormOpen(true);
   };
 
-  const ROLE_COLORS = {
-    administrador: 'bg-primary/10 text-primary',
-    equipo: 'bg-amber-100 text-amber-700',
-    comite: 'bg-violet-100 text-violet-700',
-    operativo: 'bg-emerald-100 text-emerald-700',
-  };
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -181,6 +168,8 @@ export default function UsersManagement() {
           <Plus className="h-4 w-4 mr-2" /> Agregar Miembro
         </Button>
       </div>
+
+      <RoleAccessCard members={activeMembers} />
 
       {/* Panel de simulación de rol - solo superadmin */}
       {isAdmin && myUser && (
@@ -223,7 +212,7 @@ export default function UsersManagement() {
           </CardHeader>
           <CardContent className="space-y-2">
             <p className="text-xs text-amber-700 mb-2">
-              Usuarios invitados o registrados que aún no pertenecen a ninguna comunidad. Asígnales una comunidad y rol para autorizar su acceso.
+              Usuarios invitados o registrados que aún no tienen acceso a ninguna instalación. Asígnales una instalación y un rol para autorizar su acceso.
             </p>
             {pendingLeads.map(l => (
               <div key={`lead-${l.id}`} className="flex items-center justify-between gap-3 bg-white rounded-lg border border-amber-100 px-3 py-2">
@@ -232,7 +221,7 @@ export default function UsersManagement() {
                   <p className="text-xs text-muted-foreground truncate">{l.email} · <span className="italic">invitación enviada</span></p>
                 </div>
                 <Button size="sm" onClick={() => openAddForLead(l)}>
-                  <Plus className="h-4 w-4 mr-1" /> Asignar comunidad
+                  <Plus className="h-4 w-4 mr-1" /> Asignar instalación
                 </Button>
               </div>
             ))}
@@ -277,7 +266,7 @@ export default function UsersManagement() {
                   <p className="font-medium truncate">{m.user_name || m.user_email}</p>
                   <p className="text-sm text-muted-foreground">{m.user_email}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <p className="text-xs text-muted-foreground">{communityMap[m.community_id] || 'Comunidad'}</p>
+                    <p className="text-xs text-muted-foreground">{communityMap[m.community_id] || 'Instalación'}</p>
                     {rbacRole && (
                       <span className={`flex items-center gap-1 text-xs px-1.5 py-0.5 rounded ${hasRbacLinked ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
                         <Shield className="h-2.5 w-2.5" />
@@ -296,14 +285,11 @@ export default function UsersManagement() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="administrador">Administrador</SelectItem>
-                        <SelectItem value="equipo">Equipo Administrador</SelectItem>
-                        <SelectItem value="comite">Comité</SelectItem>
-                        <SelectItem value="operativo">Mayordomo / Operativo</SelectItem>
+                        {ROLE_OPTIONS.map(r => <SelectItem key={r} value={r}>{ROLE_META[r].label}</SelectItem>)}
                       </SelectContent>
                     </Select>
                   ) : (
-                    <Badge className={`${ROLE_COLORS[m.role] || ''}`} variant="secondary">{COMMUNITY_ROLE_TO_RBAC[m.role] || m.role}</Badge>
+                    <Badge variant="outline" className={ROLE_META[m.role]?.color || ''}>{roleLabel(m.role)}</Badge>
                   )}
                   {isAdmin && (
                     <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(m.id)}>
@@ -323,7 +309,7 @@ export default function UsersManagement() {
           <DialogHeader><DialogTitle>Agregar Miembro</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div>
-              <Label>Comunidad *</Label>
+              <Label>Instalación / Planta *</Label>
               <Select value={newMember.community_id} onValueChange={v => setNewMember(p => ({ ...p, community_id: v }))}>
                 <SelectTrigger><SelectValue placeholder="Seleccionar" /></SelectTrigger>
                 <SelectContent>
@@ -340,20 +326,20 @@ export default function UsersManagement() {
               <Input type="email" value={newMember.user_email} onChange={e => setNewMember(p => ({ ...p, user_email: e.target.value }))} required />
             </div>
             <div>
-              <Label>Rol en la comunidad *</Label>
+              <Label>Rol de acceso *</Label>
               <Select value={newMember.role} onValueChange={v => setNewMember(p => ({ ...p, role: v }))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="administrador">Administrador</SelectItem>
-                  <SelectItem value="equipo">Equipo Administrador</SelectItem>
-                  <SelectItem value="comite">Comité</SelectItem>
-                  <SelectItem value="operativo">Mayordomo / Operativo</SelectItem>
+                  {ROLE_OPTIONS.map(r => <SelectItem key={r} value={r}>{ROLE_META[r].label}</SelectItem>)}
                 </SelectContent>
               </Select>
               {newMember.role && (
-                <div className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/50 rounded-md px-2.5 py-1.5">
-                  <Shield className="h-3 w-3 text-primary shrink-0" />
-                  <span>Asignará permisos RBAC: <strong className="text-foreground">{COMMUNITY_ROLE_TO_RBAC[newMember.role]}</strong></span>
+                <div className="mt-2 space-y-1.5 text-xs text-muted-foreground bg-muted/50 rounded-md px-2.5 py-2">
+                  <p>{ROLE_META[newMember.role].description}</p>
+                  <p className="flex items-center gap-1.5">
+                    <Shield className="h-3 w-3 text-primary shrink-0" />
+                    <span>Permisos RBAC: <strong className="text-foreground">{COMMUNITY_ROLE_TO_RBAC[newMember.role]}</strong></span>
+                  </p>
                 </div>
               )}
             </div>

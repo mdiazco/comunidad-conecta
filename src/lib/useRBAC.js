@@ -10,12 +10,17 @@ const IMPERSONATE_KEY = 'rbac_impersonate_role_id';
 // Módulos del sistema y sus rutas asociadas
 export const MODULES = {
   dashboard: { label: 'Dashboard', path: '/dashboard' },
-  comunidad: { label: 'Comunidades', path: '/communities' },
-  tareas: { label: 'Tareas', path: '/tasks' },
-  mantenciones: { label: 'Mantenciones', path: '/maintenances' },
-  proveedores: { label: 'Proveedores/Scoring', path: '/providers' },
-  usuarios: { label: 'Usuarios', path: '/users' },
-  salud: { label: 'Salud del Edificio', path: '/building-health' },
+  plantas: { label: 'Plantas e instalaciones', path: '/plants' },
+  activos: { label: 'Activos y equipos', path: '/assets' },
+  tareas: { label: 'Órdenes de trabajo', path: '/tasks' },
+  mantenciones: { label: 'Mantenimiento preventivo', path: '/maintenances' },
+  inspecciones: { label: 'Inspecciones', path: '/inspections' },
+  procedimientos: { label: 'Procedimientos técnicos', path: '/procedures' },
+  repuestos: { label: 'Repuestos e inventario', path: '/spare-parts' },
+  proveedores: { label: 'Contratistas y proveedores', path: '/suppliers' },
+  reportes: { label: 'Reportes e indicadores', path: '/reports' },
+  documentos: { label: 'Documentación', path: '/documents' },
+  usuarios: { label: 'Usuarios y permisos', path: '/users' },
   notificaciones: { label: 'Notificaciones', path: '/notifications' },
 };
 
