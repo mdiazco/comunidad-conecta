@@ -182,6 +182,14 @@
       "type": "string",
       "description": "Nombre de la comunidad (cache)"
     },
+    "asset_id": {
+      "type": "string",
+      "description": "ID del activo o equipo sobre el que se ejecuta la orden"
+    },
+    "asset_name": {
+      "type": "string",
+      "description": "Nombre del activo (cache)"
+    },
     "checklist_items": {
       "type": "array",
       "description": "Pasos del checklist heredados de la mantenci\u00f3n",

@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 const EMPTY = {
   community_id: '', title: '', description: '', task_type: 'reparacion',
   priority: 'media', assigned_to: '', due_date: '', supplier_id: '', supplier_name: '',
-  requires_budget: false,
+  requires_budget: false, asset_id: '', asset_name: '',
 };
 
 export default function TaskFormDialog({ open, onOpenChange, task, communityId }) {
@@ -37,6 +37,11 @@ export default function TaskFormDialog({ open, onOpenChange, task, communityId }
     queryFn: () => base44.entities.Supplier.list('-created_date'),
   });
 
+  const { data: assets = [] } = useQuery({
+    queryKey: ['assets'],
+    queryFn: () => base44.entities.Asset.list('-created_date'),
+  });
+
   useEffect(() => {
     if (task) {
       setForm({ ...EMPTY, ...task, due_date: task.due_date ? task.due_date.split('T')[0] : '' });
@@ -56,6 +61,7 @@ export default function TaskFormDialog({ open, onOpenChange, task, communityId }
         community_name: community?.name || '',
         assigned_to_name: member?.user_name || data.assigned_to,
         supplier_name: supplier?.name || '',
+        asset_name: assets.find(a => a.id === data.asset_id)?.name || data.asset_name || '',
         status: isRepair && data.requires_budget
           ? 'pendiente_presupuestos'
           : data.assigned_to ? 'asignada' : 'creada',
@@ -77,6 +83,11 @@ export default function TaskFormDialog({ open, onOpenChange, task, communityId }
   };
 
   const set = (key, val) => setForm(prev => ({ ...prev, [key]: val }));
+
+  const setAsset = (val) => {
+    const asset = assets.find(a => a.id === val);
+    setForm(prev => ({ ...prev, asset_id: val === 'none' ? '' : val, asset_name: asset?.name || '' }));
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -101,6 +112,20 @@ export default function TaskFormDialog({ open, onOpenChange, task, communityId }
           <div>
             <Label>Descripción</Label>
             <Textarea value={form.description} onChange={e => set('description', e.target.value)} rows={3} />
+          </div>
+          <div>
+            <Label>Activo / equipo</Label>
+            <Select value={form.asset_id || 'none'} onValueChange={setAsset}>
+              <SelectTrigger><SelectValue placeholder="Sin activo asociado" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">Sin activo asociado</SelectItem>
+                {assets.map(a => (
+                  <SelectItem key={a.id} value={a.id}>
+                    {a.code ? `${a.code} · ` : ''}{a.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>

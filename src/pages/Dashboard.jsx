@@ -14,6 +14,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import KpiCard from '@/components/dashboard/KpiCard';
+import KeyIndicatorsPanel from '@/components/dashboard/KeyIndicatorsPanel';
 import { isSuperAdmin } from '@/lib/permissions';
 import { getMyTasks } from '@/lib/votingApi';
 import { ASSET_STATUS, CRITICALITY, WORK_ORDER_STATUS, isWorkOrderOpen, formatDate } from '@/lib/industrial';
@@ -203,6 +204,8 @@ export default function Dashboard() {
         <KpiCard label="Preventivos vencidos" value={overdueMaintenances.length} hint="Planes atrasados" icon={CalendarClock} tone="warning" />
         <KpiCard label="Inspecciones no conformes" value={noConformes} hint="Del período" icon={ClipboardCheck} tone="warning" />
       </div>
+
+      <KeyIndicatorsPanel assets={filteredAssets} maintenances={activeMaintenances} tasks={filteredTasks} />
 
       {/* Gráficos */}
       <div className="grid lg:grid-cols-2 gap-4">
