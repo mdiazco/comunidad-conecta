@@ -6,6 +6,7 @@ import {
   LogOut, ChevronLeft, ChevronRight, X
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import BrandLogo from '@/components/common/BrandLogo';
 import { base44 } from '@/api/base44Client';
 
 const NAV_ITEMS = [
@@ -42,14 +43,10 @@ export default function Sidebar({ user, rbac, collapsed, setCollapsed, mobileOpe
         "relative z-[1] flex items-center shrink-0 border-b border-white/10",
         collapsed ? "p-3 justify-center h-[62px]" : "h-[62px] px-4 gap-2.5"
       )}>
-        <div className="h-9 w-9 shrink-0 rounded-lg bg-white/10 border border-white/20 grid place-items-center">
-          <span className="text-white font-extrabold text-base leading-none tracking-tight">V</span>
-        </div>
-        {!collapsed && (
-          <div className="leading-none min-w-0">
-            <p className="text-[13px] font-extrabold tracking-[0.18em] text-white">VERTEX</p>
-            <p className="text-[7px] tracking-[0.12em] text-white/55 mt-1 leading-[1.5]">GESTIÓN INTELIGENTE<br />DE ACTIVOS INDUSTRIALES</p>
-          </div>
+        {collapsed ? (
+          <BrandLogo variant="mark" className="h-9 w-9" />
+        ) : (
+          <BrandLogo className="h-10 w-fit max-w-full px-2 py-1" />
         )}
       </div>
 
