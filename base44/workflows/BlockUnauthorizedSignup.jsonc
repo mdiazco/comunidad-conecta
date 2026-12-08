@@ -1,0 +1,86 @@
+{
+  "trigger": {
+    "condition": "${ true }",
+    "config": {
+      "trigger_type": "hook",
+      "events": [],
+      "hook_type": "auth_before_signup"
+    }
+  },
+  "description": "Impide que personas no invitadas ni autorizadas creen una cuenta en MPLANT.",
+  "name": "Registro solo por invitaci\u00f3n",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "block_unauthorized_signup",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "check_signup": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "checkSignupAuthorization",
+            "args": {
+              "email": "${ .trigger.data.email }"
+            }
+          },
+          "then": "evaluate_result",
+          "x-base44": {
+            "title": "Verificar autorizaci\u00f3n",
+            "description": "Revisa usuarios invitados y leads autorizados"
+          }
+        }
+      },
+      {
+        "evaluate_result": {
+          "switch": [
+            {
+              "when": "${ ((.check_signup.allow // .check_signup.data.allow) // false) == true }",
+              "then": "allow_signup",
+              "x-base44": {
+                "title": "Correo autorizado"
+              }
+            },
+            {
+              "when": "${ true }",
+              "then": "block_signup"
+            }
+          ]
+        }
+      },
+      {
+        "allow_signup": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": true
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Permitir registro"
+          }
+        }
+      },
+      {
+        "block_signup": {
+          "call": "calculate_field",
+          "with": {
+            "field": "response",
+            "value": {
+              "allow": false,
+              "reason": "${ ((.check_signup.reason // .check_signup.data.reason) // \"El acceso a MPLANT es solo por invitaci\u00f3n.\") }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Bloquear registro"
+          }
+        }
+      }
+    ]
+  }
+}
