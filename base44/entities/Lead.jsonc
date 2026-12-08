@@ -2,6 +2,20 @@
   "name": "Lead",
   "type": "object",
   "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "superadmin"
+          }
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
