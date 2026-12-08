@@ -1,7 +1,7 @@
-import { secrets } from "base44:runtime";
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 
-const FROM_EMAIL = "notificacion@mplant.cl";
+// Todos los correos de la app salen como notificacion@mplant.cl (dirección de envío
+// configurada en Dominios). El remitente nunca se toma del cliente.
 
 // Envía un correo SOLO al usuario autenticado. El destinatario nunca se toma del
 // body de la petición: así la función no puede usarse como relay abierto.
@@ -20,35 +20,13 @@ export default async function(req: Request): Promise<Response> {
       return Response.json({ error: "Faltan campos obligatorios: subject y contenido" }, { status: 400 });
     }
 
-    const apiKey = secrets.get("RESEND_API_KEY");
-    if (!apiKey) {
-      return Response.json({ error: "RESEND_API_KEY no configurado" }, { status: 500 });
-    }
-
-    const payload = {
-      from: FROM_EMAIL,
+    await base44.asServiceRole.integrations.Core.SendEmail({
       to: user.email,
       subject: String(subject).slice(0, 200),
-      ...(html ? { html: String(html) } : {}),
-      ...(text ? { text: String(text) } : {}),
-    };
-
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
+      ...(html ? { html: String(html) } : { text: String(text) }),
     });
 
-    const data = await res.json();
-
-    if (!res.ok) {
-      return Response.json({ error: data?.message || "Error enviando email", details: data }, { status: res.status });
-    }
-
-    return Response.json({ success: true, id: data.id });
+    return Response.json({ success: true });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
