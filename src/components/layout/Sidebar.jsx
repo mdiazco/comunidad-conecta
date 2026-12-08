@@ -46,7 +46,7 @@ export default function Sidebar({ user, rbac, collapsed, setCollapsed, mobileOpe
         {collapsed ? (
           <BrandLogo variant="mark" className="h-9 w-9" />
         ) : (
-          <BrandLogo className="h-10 w-fit max-w-full" />
+          <BrandLogo className="h-10 w-fit" />
         )}
       </div>
 

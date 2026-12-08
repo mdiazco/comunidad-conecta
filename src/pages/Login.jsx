@@ -6,7 +6,7 @@ import { MfaScreen } from "@/components/MfaParts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
+import { Mail, Lock, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
@@ -43,7 +43,6 @@ export default function Login() {
 
   return (
     <AuthLayout
-      icon={LogIn}
       title="Bienvenido de nuevo"
       subtitle="Inicia sesión en tu cuenta"
     >
