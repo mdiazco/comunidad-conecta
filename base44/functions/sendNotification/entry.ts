@@ -1,7 +1,7 @@
 import { secrets } from "base44:runtime";
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 
-const FROM_EMAIL = "notificacion@comunidadconecta.com";
+const FROM_EMAIL = "notificacion@mplant.cl";
 
 // Envía un correo SOLO al usuario autenticado. El destinatario nunca se toma del
 // body de la petición: así la función no puede usarse como relay abierto.
