@@ -48,7 +48,7 @@ export default function Sidebar({ user, rbac, collapsed, setCollapsed, mobileOpe
         {!collapsed && (
           <div className="leading-none min-w-0">
             <p className="text-[13px] font-extrabold tracking-[0.18em] text-white">VERTEX</p>
-            <p className="text-[9px] tracking-[0.24em] text-white/55 mt-1">MAINTENANCE</p>
+            <p className="text-[7px] tracking-[0.12em] text-white/55 mt-1 leading-[1.5]">GESTIÓN INTELIGENTE<br />DE ACTIVOS INDUSTRIALES</p>
           </div>
         )}
       </div>

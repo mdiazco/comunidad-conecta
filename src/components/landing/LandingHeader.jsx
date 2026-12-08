@@ -19,7 +19,7 @@ export default function LandingHeader({ onLogin }) {
           </div>
           <div className="leading-none">
             <p className="text-[13px] font-extrabold tracking-[0.18em] text-foreground">VERTEX</p>
-            <p className="text-[9px] tracking-[0.24em] text-muted-foreground mt-1">MAINTENANCE</p>
+            <p className="text-[7px] tracking-[0.12em] text-muted-foreground mt-1 leading-[1.5]">GESTIÓN INTELIGENTE<br />DE ACTIVOS INDUSTRIALES</p>
           </div>
         </a>
 

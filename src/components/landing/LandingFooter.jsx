@@ -10,7 +10,7 @@ export default function LandingFooter({ onLogin }) {
           </div>
           <div className="leading-none">
             <p className="text-[12px] font-extrabold tracking-[0.18em]">VERTEX</p>
-            <p className="text-[8px] tracking-[0.24em] text-white/50 mt-1">MAINTENANCE</p>
+            <p className="text-[7px] tracking-[0.12em] text-white/50 mt-1 leading-[1.5]">GESTIÓN INTELIGENTE<br />DE ACTIVOS INDUSTRIALES</p>
           </div>
         </div>
 

@@ -122,7 +122,7 @@ export default function Reports() {
 
   const exportCSV = () => {
     const rows = [
-      ['VERTEX MAINTENANCE — Indicadores de mantenimiento'],
+      ['VERTEX — Gestión inteligente de activos industriales'],
       ['Generado', new Date().toLocaleString('es-CL')],
       ['Período', period === 'all' ? 'Histórico' : `Últimos ${period} días`],
       [],
@@ -148,7 +148,7 @@ export default function Reports() {
   const exportPDF = () => {
     const doc = new jsPDF();
     doc.setFontSize(16);
-    doc.text('VERTEX MAINTENANCE', 14, 18);
+    doc.text('VERTEX', 14, 18);
     doc.setFontSize(10);
     doc.setTextColor(100);
     doc.text('Reporte de indicadores de mantenimiento', 14, 25);

@@ -1,4 +1,4 @@
-// Role hierarchy and permission checks for VERTEX MAINTENANCE
+// Role hierarchy and permission checks for VERTEX
 
 export function isSuperAdmin(user) {
   return user?.role === 'superadmin' || user?.role === 'admin';

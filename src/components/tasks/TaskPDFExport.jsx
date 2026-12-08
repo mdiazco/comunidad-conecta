@@ -341,7 +341,7 @@ export default function TaskPDFExport({ task }) {
         doc.setFontSize(7);
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(...mutedColor);
-        doc.text('VERTEX MAINTENANCE — Informe confidencial generado automáticamente', margin, 290);
+        doc.text('VERTEX — Informe confidencial generado automáticamente', margin, 290);
         doc.text(`Pág. ${i} / ${pageCount}`, W - margin, 290, { align: 'right' });
       }
 

@@ -1,4 +1,4 @@
-// Roles de acceso a la plataforma VERTEX MAINTENANCE
+// Roles de acceso a la plataforma VERTEX
 
 // Mapeo entre rol del miembro y nombre del rol RBAC (permisos por módulo)
 export const COMMUNITY_ROLE_TO_RBAC = {

@@ -320,7 +320,7 @@ export default async function (req) {
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
-    doc.text('VERTEX MAINTENANCE', margin, 11);
+    doc.text('VERTEX', margin, 11);
     doc.setFontSize(15);
     doc.text('REPORTE MENSUAL DE MANTENIMIENTO', margin, 20.5);
     doc.setFont('helvetica', 'normal');
@@ -519,7 +519,7 @@ export default async function (req) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(6.8);
       doc.setTextColor(...MUTED);
-      doc.text(`VERTEX MAINTENANCE · Reporte mensual ${periodLabel} · ${plant.name}`, margin, 287);
+      doc.text(`VERTEX · Reporte mensual ${periodLabel} · ${plant.name}`, margin, 287);
       doc.text(`Página ${i} de ${pageCount}`, W - margin, 287, { align: 'right' });
     }
 

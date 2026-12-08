@@ -1,4 +1,4 @@
-// Catálogos y etiquetas del dominio de mantenimiento industrial — VERTEX MAINTENANCE
+// Catálogos y etiquetas del dominio de mantenimiento industrial — VERTEX
 
 export const ASSET_CATEGORIES = {
   motores: 'Motores',
