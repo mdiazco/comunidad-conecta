@@ -8,7 +8,7 @@
     },
     "community_id": {
       "type": "string",
-      "description": "ID de la comunidad"
+      "description": "ID de la instalaci\u00f3n"
     },
     "file_url": {
       "type": "string",
@@ -22,10 +22,16 @@
       "type": "string",
       "enum": [
         "jpg",
+        "jpeg",
         "png",
-        "pdf"
+        "webp",
+        "heic",
+        "pdf",
+        "mp4",
+        "webm",
+        "mov"
       ],
-      "description": "Tipo de archivo"
+      "description": "Tipo de archivo (foto, documento o video)"
     },
     "version": {
       "type": "number",
