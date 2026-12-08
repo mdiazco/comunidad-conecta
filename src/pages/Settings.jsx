@@ -39,7 +39,7 @@ export default function Settings() {
 
       {/* Global stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatsCard title="Total Comunidades" value={communities.length} icon={Database} color="blue" />
+        <StatsCard title="Total Instalaciones" value={communities.length} icon={Database} color="blue" />
         <StatsCard title="Total Miembros" value={members.filter(m => m.status !== 'inactive').length} icon={Users} color="green" />
         <StatsCard title="Total Tareas" value={tasks.length} icon={Activity} color="purple" />
         <StatsCard title="Logs Auditoría" value={logs.length} icon={SettingsIcon} color="gray" />
@@ -51,7 +51,7 @@ export default function Settings() {
           <CardHeader className="pb-3"><CardTitle className="text-base">Catálogos del Sistema</CardTitle></CardHeader>
           <CardContent className="space-y-3">
             <div className="p-3 rounded-lg border">
-              <p className="text-sm font-medium">Tipos de Comunidad</p>
+              <p className="text-sm font-medium">Tipos de Instalación</p>
               <div className="flex gap-2 mt-2">
                 <Badge variant="secondary">Edificio</Badge>
                 <Badge variant="secondary">Condominio</Badge>

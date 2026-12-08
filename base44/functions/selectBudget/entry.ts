@@ -19,7 +19,7 @@ export default async function(req) {
     if (!task) return Response.json({ error: 'Tarea no encontrada' }, { status: 404 });
 
     if (!await canManageCommunity(base44, user, task.community_id)) {
-      return Response.json({ error: 'Sin permiso: se requiere administrador de la comunidad' }, { status: 403 });
+      return Response.json({ error: 'Sin permiso: se requiere administrador de la instalación' }, { status: 403 });
     }
     if (!['en_evaluacion', 'pendiente_aprobacion_comite'].includes(task.status)) {
       return Response.json({ error: `Etapa incorrecta: la tarea está en "${task.status}"` }, { status: 409 });

@@ -25,7 +25,7 @@ export const getCommitteeVotingTasks = () => invoke('getCommitteeVotingTasks', {
 export const getMyTasks = () => invoke('getMyTasks', {});
 export const getBudgets = (task_id) => invoke('getBudgets', { task_id });
 export const getCommitteeMembersFn = (community_id) => invoke('getCommitteeMembers', { community_id });
-// Fase 4b — escritura admin/equipo de comunidad
+// Fase 4b — escritura admin/equipo de instalación
 export const createTaskFn = (data) => invoke('createTask', data);
 export const upsertBudget = (data) => invoke('upsertBudget', data);
 export const deleteBudget = (id) => invoke('deleteBudget', { id });

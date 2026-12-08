@@ -51,7 +51,7 @@ export default function SendToCommitteeDialog({ open, onOpenChange, task, budget
               <div className="flex items-center gap-2 p-3 bg-amber-50 border border-amber-200 rounded-lg">
                 <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
                 <p className="text-xs text-amber-700">
-                  No hay miembros del Comité asignados a esta comunidad. Asigna miembros con rol "comité" primero.
+                  No hay miembros del Comité asignados a esta instalación. Asigna miembros con rol "comité" primero.
                 </p>
               </div>
             ) : (

@@ -21,11 +21,11 @@ export default async function(req) {
     if (!task) return Response.json({ error: 'Tarea no encontrada' }, { status: 404 });
 
     const canManage = await canManageCommunity(base44, user, task.community_id);
-    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la comunidad' }, { status: 403 });
+    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la instalación' }, { status: 403 });
 
     const config = await getCommunityConfig(base44, task.community_id);
     if (!config.admin_can_veto) {
-      return Response.json({ error: 'El veto está desactivado para esta comunidad (admin_can_veto=false)' }, { status: 403 });
+      return Response.json({ error: 'El veto está desactivado para esta instalación (admin_can_veto=false)' }, { status: 403 });
     }
 
     if (task.status !== 'pendiente_aprobacion_admin') {

@@ -123,7 +123,7 @@ export default function TaskPDFExport({ task }) {
 
       // ── 1. Información General ────────────────────────────────
       sectionTitle('1. Información General');
-      row('Comunidad', task.community_name);
+      row('Instalación', task.community_name);
       row('Estado', STATUS_LABELS[task.status] || task.status);
       row('Tipo', TYPE_LABELS[task.task_type] || task.task_type);
       row('Prioridad', PRIORITY_LABELS[task.priority] || task.priority);

@@ -24,7 +24,7 @@ export default async function(req) {
     const committee = await getCommitteeMembers(base44, task.community_id);
     const isCommittee = committee.some(m => (m.user_email || '').toLowerCase() === (user.email || '').toLowerCase());
     if (!isCommittee) {
-      return Response.json({ error: 'No eres miembro activo del comité de esta comunidad' }, { status: 403 });
+      return Response.json({ error: 'No eres miembro activo del comité de esta instalación' }, { status: 403 });
     }
 
     if (task.status !== 'en_votacion_comite') {

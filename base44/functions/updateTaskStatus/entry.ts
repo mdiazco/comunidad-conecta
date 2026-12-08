@@ -2,9 +2,9 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { isPlatformAdmin, getMemberships, writeAudit } from '../../shared/voting.ts';
 
 // Transiciones de estado de una tarea (Iniciar / Finalizar / Observar) ejecutadas por
-// un admin de comunidad/equipo (o el operativo asignado para start/finish) o comité (observe).
-// No acepta identidad ni comunidad desde el cliente: usa el usuario autenticado del contexto
-// y valida membresía activa en la comunidad de la tarea + rol adecuado + transición válida.
+// un admin de instalación/equipo (o el operativo asignado para start/finish) o comité (observe).
+// No acepta identidad ni instalación desde el cliente: usa el usuario autenticado del contexto
+// y valida membresía activa en la instalación de la tarea + rol adecuado + transición válida.
 const ACTIONS = {
   start:   { to: 'en_ejecucion', from: ['asignada'],                 roles: ['administrador', 'equipo'], allowAssigned: true },
   finish:  { to: 'finalizada',   from: ['en_ejecucion'],             roles: ['administrador', 'equipo'], allowAssigned: true },

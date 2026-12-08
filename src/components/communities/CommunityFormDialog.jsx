@@ -37,7 +37,7 @@ export default function CommunityFormDialog({ open, onOpenChange, community, use
     mutationFn: (data) => {
       const payload = { ...data, units: Number(data.units), year_built: data.year_built ? Number(data.year_built) : undefined };
       if (community) {
-        // Admin de plataforma actualiza directo; administrador de comunidad vía backend function (valida permiso)
+        // Admin de plataforma actualiza directo; administrador de instalación vía backend function (valida permiso)
         if (isPlatformAdmin) return base44.entities.Community.update(community.id, payload);
         return base44.functions.invoke('updateCommunityConfig', { community_id: community.id, data: payload }).then(r => r.data?.community || r.data);
       }
@@ -46,7 +46,7 @@ export default function CommunityFormDialog({ open, onOpenChange, community, use
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['communities'] });
       onOpenChange(false);
-      toast.success(community ? 'Comunidad actualizada' : 'Comunidad creada');
+      toast.success(community ? 'Instalación actualizada' : 'Instalación creada');
     },
   });
 
@@ -61,7 +61,7 @@ export default function CommunityFormDialog({ open, onOpenChange, community, use
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{community ? 'Editar Comunidad' : 'Nueva Comunidad'}</DialogTitle>
+          <DialogTitle>{community ? 'Editar Instalación' : 'Nueva Instalación'}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

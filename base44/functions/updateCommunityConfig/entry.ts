@@ -1,8 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { canManageCommunity, writeAudit } from '../../shared/voting.ts';
 
-// Actualiza la configuración de una comunidad. Requiere admin de plataforma o
-// administrador de la comunidad (canManageCommunity evalúa TODAS las membresías activas).
+// Actualiza la configuración de una instalación. Requiere admin de plataforma o
+// administrador de la instalación (canManageCommunity evalúa TODAS las membresías activas).
 // Permite editar tanto datos generales como la configuración de votación del comité.
 const ALLOWED_KEYS = [
   'name', 'address', 'region', 'comuna', 'type', 'units', 'rut', 'contact_email',
@@ -24,11 +24,11 @@ export default async function(req) {
 
     const list = await base44.asServiceRole.entities.Community.filter({ id: communityId });
     const community = list[0];
-    if (!community) return Response.json({ error: 'Comunidad no encontrada' }, { status: 404 });
+    if (!community) return Response.json({ error: 'Instalación no encontrada' }, { status: 404 });
 
     const canManage = await canManageCommunity(base44, user, communityId);
     if (!canManage) {
-      return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la comunidad' }, { status: 403 });
+      return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la instalación' }, { status: 403 });
     }
 
     const patch = {};

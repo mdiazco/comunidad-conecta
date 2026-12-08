@@ -1,11 +1,11 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { isPlatformAdmin } from '../../shared/voting.ts';
 
-// Devuelve las comunidades visibles para el usuario autenticado:
-// - admin de plataforma: TODAS las comunidades (datos completos) + rol de membresía si existe.
-// - no admin: solo las comunidades donde tiene membresía activa (datos completos + rol).
+// Devuelve las instalaciones visibles para el usuario autenticado:
+// - admin de plataforma: TODAS las instalaciones (datos completos) + rol de membresía si existe.
+// - no admin: solo las instalaciones donde tiene membresía activa (datos completos + rol).
 // Reemplaza la lectura directa de Community.list/filter (RLS read ahora es admin-only),
-// de modo que un usuario no admin no vea comunidades ajenas ni sus campos sensibles.
+// de modo que un usuario no admin no vea instalaciones ajenas ni sus campos sensibles.
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);

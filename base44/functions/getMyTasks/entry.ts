@@ -1,10 +1,10 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { isPlatformAdmin, getMembership } from '../../shared/voting.ts';
 
-// Tareas visibles para el usuario según su rol en la comunidad:
+// Tareas visibles para el usuario según su rol en la instalación:
 // - admin de plataforma: todas.
-// - administrador de comunidad: todas las tareas de su(s) comunidad(es).
-// - equipo / operativo: tareas de su(s) comunidad(es) asignadas a él (assigned_to o created_by).
+// - administrador de instalación: todas las tareas de su(s) instalación(es).
+// - equipo / operativo: tareas de su(s) instalación(es) asignadas a él (assigned_to o created_by).
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -29,8 +29,8 @@ export default async function(req) {
     const all = await base44.asServiceRole.entities.Task.list('-updated_date', 200);
     const mine = all.filter(t => {
       if (!commIds.includes(t.community_id)) return false;
-      if (isAdminOf.has(t.community_id)) return true; // administrador ve todo de su comunidad
-      // comité: ve las tareas en el flujo de votación de su comunidad (debe votarlas)
+      if (isAdminOf.has(t.community_id)) return true; // administrador ve todo de su instalación
+      // comité: ve las tareas en el flujo de votación de su instalación (debe votarlas)
       if (isCommitteeOf.has(t.community_id) && VOTING_STATUSES.includes(t.status)) return true;
       // equipo/operativo: solo las asignadas a él o creadas por él
       return (t.assigned_to || '').toLowerCase() === (user.email || '').toLowerCase()

@@ -77,9 +77,9 @@ export default function BuildingHealth() {
         </div>
         <div className="flex items-center gap-3">
           <Select value={selectedCommunity} onValueChange={setSelectedCommunity}>
-            <SelectTrigger className="w-48"><SelectValue placeholder="Todas las comunidades" /></SelectTrigger>
+            <SelectTrigger className="w-48"><SelectValue placeholder="Todas las instalaciones" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todas las comunidades</SelectItem>
+              <SelectItem value="all">Todas las instalaciones</SelectItem>
               {communities.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
             </SelectContent>
           </Select>

@@ -192,7 +192,7 @@ export default function CommitteeVotingPanel({ task, user, communityConfig, onVo
           </div>
           {committeeMembers.length === 0 && (
             <p className="text-xs text-muted-foreground italic text-center py-2">
-              No hay miembros de comité asignados a esta comunidad
+              No hay miembros de comité asignados a esta instalación
             </p>
           )}
         </div>

@@ -3,7 +3,7 @@ import { isPlatformAdmin, getMemberships, writeAudit } from '../../shared/voting
 
 // Actualiza el progreso de una tarea (y opcionalmente la finaliza si llega a 100).
 // Puede ejecutarlo: el operativo asignado (assigned_to == su email), equipo/administrador
-// de la comunidad, o admin de plataforma. La tarea debe estar en ejecución/asignada/finalizada.
+// de la instalación, o admin de plataforma. La tarea debe estar en ejecución/asignada/finalizada.
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -29,7 +29,7 @@ export default async function(req) {
       if (list.some(m => ['administrador', 'equipo'].includes(m.role))) allowed = true;
     }
     if (!allowed) {
-      return Response.json({ error: 'Sin permiso: no eres el responsable asignado ni administrador/equipo de la comunidad' }, { status: 403 });
+      return Response.json({ error: 'Sin permiso: no eres el responsable asignado ni administrador/equipo de la instalación' }, { status: 403 });
     }
 
     if (!['asignada', 'en_ejecucion', 'finalizada'].includes(task.status)) {

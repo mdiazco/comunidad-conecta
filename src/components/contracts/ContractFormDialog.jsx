@@ -96,7 +96,7 @@ export default function ContractFormDialog({ open, onOpenChange, contract = null
         <form onSubmit={handleSubmit} className="space-y-4 pt-1">
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <Label>Comunidad <span className="text-red-500">*</span></Label>
+              <Label>Instalación <span className="text-red-500">*</span></Label>
               <Select value={form.community_id} onValueChange={v => set('community_id', v)}>
                 <SelectTrigger><SelectValue placeholder="Selecciona" /></SelectTrigger>
                 <SelectContent>{communities.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent>

@@ -135,11 +135,11 @@ export default function YearCloseDialog({ open, onOpenChange, communities }) {
             </div>
 
             <div className="space-y-1.5">
-              <Label>Comunidad a cerrar</Label>
+              <Label>Instalación a cerrar</Label>
               <Select value={selectedCommunity} onValueChange={setSelectedCommunity}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Todas las comunidades</SelectItem>
+                  <SelectItem value="all">Todas las instalaciones</SelectItem>
                   {communities.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
                 </SelectContent>
               </Select>

@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { isPlatformAdmin, getMemberships, writeAudit } from '../../shared/voting.ts';
 
-// Crea o actualiza un presupuesto. Requiere admin de plataforma, o administrador/equipo de la comunidad.
+// Crea o actualiza un presupuesto. Requiere admin de plataforma, o administrador/equipo de la instalación.
 // La tarea debe estar en una etapa que permita editar presupuestos (no bloqueada).
 const LOCKED = ['en_votacion_comite', 'aprobado_comite', 'rechazado_comite', 'pendiente_aprobacion_admin', 'aprobado_final', 'rechazado_final', 'asignada', 'en_ejecucion', 'finalizada', 'observada', 'cerrada_fin_año'];
 
@@ -27,7 +27,7 @@ export default async function(req) {
     if (!isPlatformAdmin(user)) {
       const list = await getMemberships(base44, user.email, task.community_id);
       if (!list.some(m => ['administrador', 'equipo'].includes(m.role))) {
-        return Response.json({ error: 'Sin permiso: se requiere administrador o equipo de la comunidad' }, { status: 403 });
+        return Response.json({ error: 'Sin permiso: se requiere administrador o equipo de la instalación' }, { status: 403 });
       }
     }
 

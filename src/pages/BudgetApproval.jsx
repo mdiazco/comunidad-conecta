@@ -207,7 +207,7 @@ export default function BudgetApproval() {
               onChange={e => setCommunityFilter(e.target.value)}
               className="h-8 text-sm bg-background border border-input rounded-md px-3 text-foreground"
             >
-              <option value="all">Todas las comunidades</option>
+              <option value="all">Todas las instalaciones</option>
               {communities.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           )}

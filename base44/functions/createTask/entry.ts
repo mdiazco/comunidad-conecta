@@ -1,8 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { isPlatformAdmin, getMemberships, writeAudit } from '../../shared/voting.ts';
 
-// Crea una tarea. Requiere admin de plataforma o administrador de la comunidad.
-// La comunidad de la tarea debe coincidir con una comunidad del usuario.
+// Crea una tarea. Requiere admin de plataforma o administrador de la instalación.
+// La instalación de la tarea debe coincidir con una instalación del usuario.
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -21,13 +21,13 @@ export default async function(req) {
     if (!isPlatformAdmin(user)) {
       const list = await getMemberships(base44, user.email, communityId);
       if (!list.some(m => m.role === 'administrador')) {
-        return Response.json({ error: 'Sin permiso: se requiere administrador de la comunidad' }, { status: 403 });
+        return Response.json({ error: 'Sin permiso: se requiere administrador de la instalación' }, { status: 403 });
       }
     }
 
     const commList = await base44.asServiceRole.entities.Community.filter({ id: communityId });
     const comm = commList[0];
-    if (!comm) return Response.json({ error: 'Comunidad no encontrada' }, { status: 404 });
+    if (!comm) return Response.json({ error: 'Instalación no encontrada' }, { status: 404 });
 
     const requiresBudget = body.requires_budget === true;
     const status = requiresBudget ? 'pendiente_presupuestos' : 'creada';

@@ -50,10 +50,10 @@ export default function UsersManagement() {
 
   const createMutation = useMutation({
     mutationFn: async (data) => {
-      // 1. Crear el miembro en la comunidad
+      // 1. Crear el miembro en la instalación
       const member = await base44.entities.CommunityMember.create(data);
 
-      // 2. Buscar el rol RBAC que corresponde al rol de comunidad
+      // 2. Buscar el rol RBAC que corresponde al rol de instalación
       const rbacRoleName = COMMUNITY_ROLE_TO_RBAC[data.role];
       const rbacRole = roles.find(r => r.name === rbacRoleName);
 

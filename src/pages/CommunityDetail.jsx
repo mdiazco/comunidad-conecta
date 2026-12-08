@@ -68,7 +68,7 @@ export default function CommunityDetail() {
 
   if (!community) {
     return <div className="text-center py-20">
-      <p className="text-muted-foreground">Comunidad no encontrada</p>
+      <p className="text-muted-foreground">Instalación no encontrada</p>
       <Link to="/communities"><Button variant="outline" className="mt-4">Volver</Button></Link>
     </div>;
   }
@@ -124,7 +124,7 @@ export default function CommunityDetail() {
             </Button>
           </div>
           <TaskSemaphore tasks={tasks} />
-          <RecentTasksList tasks={tasks} title="Tareas de la Comunidad" />
+          <RecentTasksList tasks={tasks} title="Tareas de la Instalación" />
         </TabsContent>
 
         <TabsContent value="maintenances" className="mt-4 space-y-4">

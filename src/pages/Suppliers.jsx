@@ -45,7 +45,7 @@ export default function Suppliers() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">Proveedores</h1>
           <p className="text-sm text-muted-foreground mt-1 max-w-xl">
-            Gestiona los proveedores y contratistas de tu comunidad, incluyendo sus datos de contacto y cuenta bancaria para pagos.
+            Gestiona los proveedores y contratistas de tu instalación, incluyendo sus datos de contacto y cuenta bancaria para pagos.
           </p>
         </div>
         <Button onClick={handleNew} className="gap-2 shadow-sm shrink-0 mt-1">

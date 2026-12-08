@@ -20,7 +20,7 @@ export default async function(req) {
     if (!task) return Response.json({ error: 'Tarea no encontrada' }, { status: 404 });
 
     const canManage = await canManageCommunity(base44, user, task.community_id);
-    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la comunidad' }, { status: 403 });
+    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la instalación' }, { status: 403 });
 
     if (task.status !== 'pendiente_aprobacion_comite') {
       return Response.json({ error: `Etapa incorrecta: la tarea está en "${task.status}", no en "pendiente_aprobacion_comite"` }, { status: 409 });
@@ -32,7 +32,7 @@ export default async function(req) {
     const members = await getCommitteeMembers(base44, task.community_id);
     if (config.min_committee_votes > members.length) {
       return Response.json({
-        error: `No se puede abrir la votación: min_committee_votes (${config.min_committee_votes}) es mayor que los miembros activos del comité (${members.length}). Ajusta la configuración de la comunidad o agrega miembros de comité.`,
+        error: `No se puede abrir la votación: min_committee_votes (${config.min_committee_votes}) es mayor que los miembros activos del comité (${members.length}). Ajusta la configuración de la instalación o agrega miembros de comité.`,
       }, { status: 400 });
     }
 

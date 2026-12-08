@@ -3,7 +3,7 @@ import { isPlatformAdmin, getMembership, writeAudit } from '../../shared/voting.
 
 const LOCKED = ['en_votacion_comite', 'aprobado_comite', 'rechazado_comite', 'pendiente_aprobacion_admin', 'aprobado_final', 'rechazado_final', 'asignada', 'en_ejecucion', 'finalizada', 'observada', 'cerrada_fin_año'];
 
-// Elimina un presupuesto. Requiere admin de plataforma, o administrador/equipo de la comunidad.
+// Elimina un presupuesto. Requiere admin de plataforma, o administrador/equipo de la instalación.
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -31,7 +31,7 @@ export default async function(req) {
     if (task && !isPlatformAdmin(user)) {
       const m = await getMembership(base44, user.email, task.community_id);
       if (!m || !['administrador', 'equipo'].includes(m.role)) {
-        return Response.json({ error: 'Sin permiso: se requiere administrador o equipo de la comunidad' }, { status: 403 });
+        return Response.json({ error: 'Sin permiso: se requiere administrador o equipo de la instalación' }, { status: 403 });
       }
     }
 

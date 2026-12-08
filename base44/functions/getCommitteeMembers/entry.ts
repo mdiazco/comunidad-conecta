@@ -1,8 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { isPlatformAdmin, getMembership } from '../../shared/voting.ts';
 
-// Miembros activos del comité de una comunidad (conteo + nombres), sanitizado.
-// Requiere membresía activa en la comunidad (cualquier rol) o admin de plataforma.
+// Miembros activos del comité de una instalación (conteo + nombres), sanitizado.
+// Requiere membresía activa en la instalación (cualquier rol) o admin de plataforma.
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -15,7 +15,7 @@ export default async function(req) {
 
     if (!isPlatformAdmin(user)) {
       const m = await getMembership(base44, user.email, communityId);
-      if (!m) return Response.json({ error: 'No eres miembro activo de esta comunidad' }, { status: 403 });
+      if (!m) return Response.json({ error: 'No eres miembro activo de esta instalación' }, { status: 403 });
     }
 
     const members = await base44.asServiceRole.entities.CommunityMember.filter({

@@ -25,7 +25,7 @@ export default async function(req) {
     if (!task) return Response.json({ error: 'Tarea no encontrada' }, { status: 404 });
 
     const canManage = await canManageCommunity(base44, user, task.community_id);
-    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la comunidad' }, { status: 403 });
+    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la instalación' }, { status: 403 });
 
     const validStatuses = ['en_votacion_comite', 'sin_quorum', 'rechazado_comite'];
     if (!validStatuses.includes(task.status)) {

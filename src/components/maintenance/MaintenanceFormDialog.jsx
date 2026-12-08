@@ -236,7 +236,7 @@ export default function MaintenanceFormDialog({ open, onOpenChange, maintenance 
             </div>
           </div>
 
-          {/* Comunidad */}
+          {/* Instalación */}
           <div className="space-y-1.5">
             <Label>Instalación / Planta <span className="text-red-500">*</span></Label>
             <Select value={form.community_id} onValueChange={v => set('community_id', v)}>
@@ -251,7 +251,7 @@ export default function MaintenanceFormDialog({ open, onOpenChange, maintenance 
               <Label>Responsable interno</Label>
               <Select value={form.assigned_to || ''} onValueChange={v => set('assigned_to', v)} disabled={!form.community_id}>
                 <SelectTrigger>
-                  <SelectValue placeholder={form.community_id ? 'Selecciona' : 'Primero comunidad'} />
+                  <SelectValue placeholder={form.community_id ? 'Selecciona' : 'Primero instalación'} />
                 </SelectTrigger>
                 <SelectContent>
                   {members.map(m => <SelectItem key={m.user_email} value={m.user_email}>{m.user_name || m.user_email} — {m.role}</SelectItem>)}

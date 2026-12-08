@@ -19,7 +19,7 @@ export async function getMembership(base44, userEmail, communityId) {
   return list[0] || null;
 }
 
-// Devuelve TODAS las membresías activas del usuario en la comunidad (no solo la primera).
+// Devuelve TODAS las membresías activas del usuario en la instalación (no solo la primera).
 // Usar esta cuando se deba evaluar si el usuario cumple un rol por pertenencia múltiple.
 export async function getMemberships(base44, userEmail, communityId) {
   return base44.asServiceRole.entities.CommunityMember.filter({
@@ -29,7 +29,7 @@ export async function getMemberships(base44, userEmail, communityId) {
   });
 }
 
-// ¿Puede el usuario gestionar la comunidad (abrir/cerrar/aprobar/vetar)?
+// ¿Puede el usuario gestionar la instalación (abrir/cerrar/aprobar/vetar)?
 export async function canManageCommunity(base44, user, communityId) {
   if (isPlatformAdmin(user)) return true;
   const list = await getMemberships(base44, user.email, communityId);

@@ -80,7 +80,7 @@ export default function CommitteeMembers() {
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Gestión</span>
           </div>
           <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Miembros del Comité</h1>
-          <p className="text-sm text-muted-foreground mt-1">Gestiona los miembros, roles y accesos por comunidad</p>
+          <p className="text-sm text-muted-foreground mt-1">Gestiona los miembros, roles y accesos por instalación</p>
         </div>
         {isAdmin && (
           <Button onClick={() => { setEditing(null); setFormOpen(true); }} className="gap-2 shrink-0">
@@ -94,7 +94,7 @@ export default function CommitteeMembers() {
         {[
           { label: 'Comité activos', value: committeeCount, icon: ShieldCheck, color: 'text-violet-600', bg: 'bg-violet-50' },
           { label: 'Administradores', value: adminCount, icon: UserCheck, color: 'text-blue-600', bg: 'bg-blue-50' },
-          { label: 'Comunidades', value: uniqueCommunities, icon: Building2, color: 'text-emerald-600', bg: 'bg-emerald-50' },
+          { label: 'Instalaciones', value: uniqueCommunities, icon: Building2, color: 'text-emerald-600', bg: 'bg-emerald-50' },
         ].map(s => (
           <div key={s.label} className="bg-card border border-border rounded-xl p-4 flex items-center gap-4">
             <div className={cn("p-2.5 rounded-xl shrink-0", s.bg)}>
@@ -150,7 +150,7 @@ export default function CommitteeMembers() {
             onChange={e => setCommunityFilter(e.target.value)}
             className="h-8 text-sm bg-background border border-input rounded-md px-3 text-foreground"
           >
-            <option value="all">Todas las comunidades</option>
+            <option value="all">Todas las instalaciones</option>
             {communities.map(c => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
@@ -202,7 +202,7 @@ export default function CommitteeMembers() {
           {/* Header row */}
           <div className="hidden md:grid grid-cols-[1fr_200px_100px_120px_100px_80px] items-center gap-4 px-6 py-3 bg-muted/40 border-b border-border">
             <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Miembro</span>
-            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Comunidad</span>
+            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Instalación</span>
             <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Rol</span>
             <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Estado</span>
             <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider text-center">Acciones</span>

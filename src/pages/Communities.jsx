@@ -70,7 +70,7 @@ export default function Communities() {
   };
 
   const isPlatformAdmin = user?.role === 'admin' || user?.role === 'superadmin';
-  // Crear comunidad: admin de plataforma o rol RBAC con permiso de crear en el módulo comunidad
+  // Crear instalación: admin de plataforma o rol RBAC con permiso de crear en el módulo instalación
   const canCreate = isPlatformAdmin || (rbac ? rbac.can('plantas', 'crear') : false);
   const canEdit   = rbac ? rbac.can('plantas', 'editar') : true;
 
@@ -87,11 +87,11 @@ export default function Communities() {
               </div>
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Gestión</span>
             </div>
-            <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Comunidades</h1>
+            <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Instalaciones</h1>
             <p className="text-muted-foreground text-sm mt-1">
               {communities.length > 0
-                ? `${communities.length} comunidad${communities.length !== 1 ? 'es' : ''} registrada${communities.length !== 1 ? 's' : ''}`
-                : 'Administra tus comunidades residenciales'}
+                ? `${communities.length} ${communities.length === 1 ? 'instalación registrada' : 'instalaciones registradas'}`
+                : 'Administra tus instalaciones residenciales'}
             </p>
           </div>
           {canCreate && (
@@ -99,7 +99,7 @@ export default function Communities() {
               onClick={() => { setEditing(null); setFormOpen(true); }}
               className="gap-2 shadow-sm"
             >
-              <Plus className="h-4 w-4" /> Nueva Comunidad
+              <Plus className="h-4 w-4" /> Nueva Instalación
             </Button>
           )}
         </div>
@@ -174,7 +174,7 @@ export default function Communities() {
 
           {filtered.length !== communities.length && (
             <p className="text-xs text-muted-foreground">
-              Mostrando <span className="font-semibold text-foreground">{filtered.length}</span> de {communities.length} comunidades
+              Mostrando <span className="font-semibold text-foreground">{filtered.length}</span> de {communities.length} instalaciones
             </p>
           )}
         </div>
@@ -197,9 +197,9 @@ export default function Communities() {
             <div className="p-5 bg-muted rounded-2xl mb-4">
               <Building2 className="h-10 w-10 text-muted-foreground" />
             </div>
-            <h3 className="text-lg font-semibold text-foreground">No hay comunidades</h3>
+            <h3 className="text-lg font-semibold text-foreground">No hay instalaciones</h3>
             <p className="text-muted-foreground text-sm mt-1 max-w-xs">
-              {search ? 'No se encontraron resultados para tu búsqueda.' : 'Crea tu primera comunidad para comenzar.'}
+              {search ? 'No se encontraron resultados para tu búsqueda.' : 'Crea tu primera instalación para comenzar.'}
             </p>
           </div>
         ) : (

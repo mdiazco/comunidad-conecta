@@ -18,16 +18,16 @@ export default async function(req) {
     if (!task) return Response.json({ error: 'Tarea no encontrada' }, { status: 404 });
 
     const canManage = await canManageCommunity(base44, user, task.community_id);
-    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la comunidad' }, { status: 403 });
+    if (!canManage) return Response.json({ error: 'Sin permiso: se requiere admin de plataforma o administrador de la instalación' }, { status: 403 });
 
     const config = await getCommunityConfig(base44, task.community_id);
 
-    // Separación de funciones: si el admin votó como comité en la ronda actual y la comunidad no lo permite
+    // Separación de funciones: si el admin votó como comité en la ronda actual y la instalación no lo permite
     const myVotes = await base44.asServiceRole.entities.CommitteeVote.filter({
       task_id: taskId, voter_email: user.email, round: task.current_voting_round || 1,
     });
     if (myVotes.length > 0 && !config.allow_admin_committee_double_role) {
-      return Response.json({ error: 'Aprobaste como comité en esta ronda: no puedes dar la aprobación final (separación de funciones). Esta comunidad no tiene activado el flag allow_admin_committee_double_role.' }, { status: 403 });
+      return Response.json({ error: 'Aprobaste como comité en esta ronda: no puedes dar la aprobación final (separación de funciones). Esta instalación no tiene activado el flag allow_admin_committee_double_role.' }, { status: 403 });
     }
 
     const now = new Date().toISOString();

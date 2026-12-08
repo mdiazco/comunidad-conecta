@@ -47,10 +47,10 @@ export default function CommitteeMemberFormDialog({ open, onOpenChange, member, 
 
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           <div>
-            <Label>Comunidad <span className="text-destructive">*</span></Label>
+            <Label>Instalación <span className="text-destructive">*</span></Label>
             <Select value={form.community_id} onValueChange={v => set('community_id', v)}>
               <SelectTrigger>
-                <SelectValue placeholder="Seleccionar comunidad..." />
+                <SelectValue placeholder="Seleccionar instalación..." />
               </SelectTrigger>
               <SelectContent>
                 {communities.map(c => (
