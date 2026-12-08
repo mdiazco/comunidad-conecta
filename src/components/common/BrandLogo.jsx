@@ -9,7 +9,7 @@ export const VERTEX_LOGO_URL =
  * variant="full" → logo completo (icono + wordmark + bajada)
  * variant="mark" → sólo el isotipo, recortado al cuadrado izquierdo
  */
-export default function BrandLogo({ variant = 'full', className }) {
+export default function BrandLogo({ variant = 'full', fullWidth = false, className }) {
   const isMark = variant === 'mark';
 
   return (
@@ -23,8 +23,9 @@ export default function BrandLogo({ variant = 'full', className }) {
         src={VERTEX_LOGO_URL}
         alt="VERTEX 365 — Gestión inteligente de activos industriales"
         className={cn(
-          'h-full',
-          isMark ? 'w-full object-cover object-left' : 'w-auto object-contain'
+          isMark && 'h-full w-full object-cover object-left',
+          fullWidth && 'block w-full h-auto',
+          !isMark && !fullWidth && 'h-full w-auto object-contain'
         )}
       />
     </div>
