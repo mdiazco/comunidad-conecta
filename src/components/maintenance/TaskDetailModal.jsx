@@ -9,7 +9,7 @@ import { es } from 'date-fns/locale';
 import { toast } from 'sonner';
 import {
   Play, CheckCircle, AlertTriangle, User, Building2, Calendar, Tag,
-  CheckCircle2, Star, Pencil, Wrench
+  CheckCircle2, Star, Pencil, Wrench, LogOut
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import ChecklistPanel from '@/components/tasks/ChecklistPanel';
@@ -282,6 +282,13 @@ export default function TaskDetailModal({ taskId, open, onOpenChange, user }) {
               <div className="space-y-4">
                 <EvidenceUpload taskId={taskId} communityId={task.community_id} userName={user?.full_name || user?.email} />
                 <EvidenceList taskId={taskId} />
+              </div>
+
+              {/* Salir */}
+              <div className="flex justify-end pt-3 border-t border-border">
+                <Button variant="outline" onClick={() => onOpenChange(false)} className="gap-2">
+                  <LogOut className="h-4 w-4" /> Salir
+                </Button>
               </div>
             </div>
           )}
