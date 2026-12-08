@@ -18,6 +18,7 @@ import { isSuperAdmin } from '@/lib/permissions';
 import { getMyTasks } from '@/lib/votingApi';
 import { cn } from '@/lib/utils';
 import PermissionGate from '@/components/rbac/PermissionGate';
+import { useCompany } from '@/lib/CompanyContext';
 
 const STATUS_MAP = {
   creada:                     { label: 'Creada',                    class: 'bg-slate-100 text-slate-600 border-slate-200',      dot: 'bg-slate-400' },
@@ -76,12 +77,15 @@ export default function Tasks() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['tasks'] }),
   });
 
-  const { data: tasks = [], isLoading } = useQuery({
+  const { communityIds } = useCompany();
+  const { data: allTasks = [], isLoading } = useQuery({
     queryKey: ['tasks'],
     queryFn: () => isAdmin
       ? base44.entities.Task.list('-created_date', 200)
       : getMyTasks().then(r => r.tasks || []),
   });
+  // Multitenant: sólo órdenes de las instalaciones de la empresa activa
+  const tasks = communityIds ? allTasks.filter(t => communityIds.includes(t.community_id)) : allTasks;
 
   const { data: myMemberships = [] } = useQuery({
     queryKey: ['my-memberships', user?.email],

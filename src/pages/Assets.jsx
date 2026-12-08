@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import KpiCard from '@/components/dashboard/KpiCard';
 import AssetFormDialog from '@/components/assets/AssetFormDialog';
 import { ASSET_CATEGORIES, ASSET_STATUS, CRITICALITY, formatDate } from '@/lib/industrial';
+import { useCompany } from '@/lib/CompanyContext';
 
 export default function Assets() {
   const navigate = useNavigate();
@@ -26,14 +27,18 @@ export default function Assets() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
 
-  const { data: assets = [], isLoading } = useQuery({
+  const { activeCompanyId } = useCompany();
+  const { data: allAssets = [], isLoading } = useQuery({
     queryKey: ['assets'],
     queryFn: () => base44.entities.Asset.list('-created_date'),
   });
-  const { data: plants = [] } = useQuery({
+  const { data: allPlants = [] } = useQuery({
     queryKey: ['plants'],
     queryFn: () => base44.entities.Plant.list('-created_date'),
   });
+  // Multitenant: sólo activos de la empresa activa
+  const plants = activeCompanyId ? allPlants.filter(p => p.company_id === activeCompanyId) : allPlants;
+  const assets = activeCompanyId ? allAssets.filter(a => a.company_id === activeCompanyId) : allAssets;
 
   const deleteMutation = useMutation({
     mutationFn: (id) => base44.entities.Asset.delete(id),

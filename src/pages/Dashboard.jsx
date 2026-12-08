@@ -18,6 +18,7 @@ import KeyIndicatorsPanel from '@/components/dashboard/KeyIndicatorsPanel';
 import { isSuperAdmin } from '@/lib/permissions';
 import { getMyTasks } from '@/lib/votingApi';
 import { ASSET_STATUS, CRITICALITY, WORK_ORDER_STATUS, isWorkOrderOpen, formatDate } from '@/lib/industrial';
+import { useCompany } from '@/lib/CompanyContext';
 
 const DAY = 86400000;
 const CHART_COLORS = ['#2E7FD9', '#16A34A', '#EA8A24', '#DC2626', '#143A66', '#64748B', '#7C3AED', '#0EA5E9'];
@@ -29,8 +30,9 @@ function EmptyChart({ text }) {
 export default function Dashboard() {
   const { user } = useOutletContext();
   const isAdmin = isSuperAdmin(user);
+  const { activeCompanyId, communityIds } = useCompany();
 
-  const [companyFilter, setCompanyFilter] = useState('all');
+  const [companyFilter, setCompanyFilter] = useState(activeCompanyId || 'all');
   const [plantFilter, setPlantFilter] = useState('all');
   const [period, setPeriod] = useState('90');
 
@@ -69,13 +71,15 @@ export default function Dashboard() {
     (companyFilter === 'all' || a.company_id === companyFilter) &&
     (plantFilter === 'all' || a.plant_id === plantFilter)
   );
-  const filteredTasks = tasks.filter(t => inPeriod(t.created_date));
+  // Multitenant: sólo datos de la empresa activa
+  const inCompany = (communityId) => !communityIds || communityIds.includes(communityId);
+  const filteredTasks = tasks.filter(t => inPeriod(t.created_date) && inCompany(t.community_id));
   const filteredInspections = inspections.filter(i =>
     inPeriod(i.inspection_date) && (plantFilter === 'all' || i.plant_id === plantFilter)
   );
   const availablePlants = plants.filter(p => companyFilter === 'all' || p.company_id === companyFilter);
 
-  const activeMaintenances = maintenances.filter(m => m.active);
+  const activeMaintenances = maintenances.filter(m => m.active && inCompany(m.community_id));
   const overdueMaintenances = activeMaintenances.filter(m => m.next_execution && new Date(m.next_execution) < new Date(now.toDateString()));
   const withDate = activeMaintenances.filter(m => m.next_execution);
   const onTime = withDate.filter(m => new Date(m.next_execution) >= new Date(now.toDateString()));

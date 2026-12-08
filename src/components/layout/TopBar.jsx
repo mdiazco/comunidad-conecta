@@ -1,7 +1,8 @@
 import React from 'react';
-import { Menu, Bell } from 'lucide-react';
+import { Menu, Bell, Building2, ChevronsUpDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { useCompany } from '@/lib/CompanyContext';
 
 const ROLE_LABELS = {
   superadmin: 'Super Admin VERTEX365',
@@ -10,12 +11,28 @@ const ROLE_LABELS = {
 };
 
 export default function TopBar({ onMenuClick, unreadCount, user }) {
+  const { activeCompany } = useCompany();
+
   return (
     <header className="h-14 bg-card/80 backdrop-blur-sm border-b border-border flex items-center justify-between px-4 lg:px-6 shrink-0 sticky top-0 z-30">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 min-w-0">
         <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8" onClick={onMenuClick}>
           <Menu className="h-4 w-4" />
         </Button>
+
+        {activeCompany && (
+          <Link
+            to="/select-company"
+            title="Cambiar de empresa"
+            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-border hover:bg-accent transition-colors min-w-0"
+          >
+            <Building2 className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span className="text-xs font-semibold text-foreground truncate max-w-[150px] lg:max-w-[260px]">
+              {activeCompany.name}
+            </span>
+            <ChevronsUpDown className="h-3 w-3 text-muted-foreground shrink-0" />
+          </Link>
+        )}
       </div>
 
       <div className="flex items-center gap-2">

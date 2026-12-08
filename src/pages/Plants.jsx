@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import KpiCard from '@/components/dashboard/KpiCard';
 import PlantFormDialog from '@/components/plants/PlantFormDialog';
 import CompanyFormDialog from '@/components/companies/CompanyFormDialog';
+import { useCompany } from '@/lib/CompanyContext';
 
 export default function Plants() {
   const queryClient = useQueryClient();
@@ -24,10 +25,13 @@ export default function Plants() {
   const [companyOpen, setCompanyOpen] = useState(false);
   const [editingCompany, setEditingCompany] = useState(null);
 
-  const { data: plants = [], isLoading } = useQuery({
+  const { activeCompanyId } = useCompany();
+  const { data: allPlants = [], isLoading } = useQuery({
     queryKey: ['plants'],
     queryFn: () => base44.entities.Plant.list('-created_date'),
   });
+  // Multitenant: sólo las plantas de la empresa activa
+  const plants = activeCompanyId ? allPlants.filter(p => p.company_id === activeCompanyId) : allPlants;
   const { data: companies = [] } = useQuery({
     queryKey: ['companies'],
     queryFn: () => base44.entities.Company.list('-created_date'),

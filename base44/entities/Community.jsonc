@@ -60,6 +60,14 @@
     }
   },
   "properties": {
+    "company_id": {
+      "type": "string",
+      "description": "ID de la empresa (Company) a la que pertenece esta instalaci\u00f3n"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Nombre de la empresa (cach\u00e9)"
+    },
     "name": {
       "type": "string",
       "description": "Nombre de la comunidad"

@@ -7,6 +7,7 @@ import {
   ToggleLeft, ToggleRight, Eye, Filter, X, CheckCircle2, Activity, ZapOff
 } from 'lucide-react';
 import { SYSTEM_LABELS, SYSTEM_ICONS, getCurrentYear } from '@/lib/expertChecklists';
+import { useCompany } from '@/lib/CompanyContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -60,10 +61,13 @@ export default function Maintenances() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
 
-  const { data: maintenances = [], isLoading } = useQuery({
+  const { communityIds } = useCompany();
+  const { data: allMaintenances = [], isLoading } = useQuery({
     queryKey: ['maintenances'],
     queryFn: () => base44.entities.Maintenance.list('-created_date'),
   });
+  // Multitenant: sólo mantenciones de las instalaciones de la empresa activa
+  const maintenances = communityIds ? allMaintenances.filter(m => communityIds.includes(m.community_id)) : allMaintenances;
 
   const deleteMutation = useMutation({
     mutationFn: id => base44.entities.Maintenance.delete(id),
