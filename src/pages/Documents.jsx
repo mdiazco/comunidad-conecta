@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { formatDate } from '@/lib/industrial';
+import FileLink from '@/components/common/FileLink';
 
 export default function Documents() {
   const [search, setSearch] = useState('');
@@ -87,11 +88,9 @@ export default function Documents() {
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {evidenceFiltered.map(e => (
-                  <a
+                  <FileLink
                     key={e.id}
-                    href={e.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    fileUri={e.file_url}
                     className="group rounded-xl border border-border bg-card p-4 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -105,7 +104,7 @@ export default function Documents() {
                     <p className="text-[11px] text-muted-foreground mt-2">
                       {e.uploaded_by_name || 'Sin autor'} · {formatDate(e.created_date)}
                     </p>
-                  </a>
+                  </FileLink>
                 ))}
               </div>
             )}
@@ -123,11 +122,9 @@ export default function Documents() {
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {procedureDocs.map(p => (
-                  <a
+                  <FileLink
                     key={p.id}
-                    href={p.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    fileUri={p.file_url}
                     className="group rounded-xl border border-border bg-card p-4 hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -137,7 +134,7 @@ export default function Documents() {
                     <p className="text-sm font-semibold mt-3 truncate">{p.name}</p>
                     {p.description && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{p.description}</p>}
                     <p className="text-[11px] text-muted-foreground mt-2">Procedimiento técnico</p>
-                  </a>
+                  </FileLink>
                 ))}
               </div>
             )}

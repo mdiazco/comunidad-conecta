@@ -41,6 +41,13 @@ export default async function(req) {
       return Response.json({ error: `Se requieren mínimo 3 presupuestos (o autorizar una excepción con motivo). Actualmente: ${budgets.length}` }, { status: 400 });
     }
 
+    // El presupuesto sugerido debe pertenecer a esta tarea: se busca dentro de los
+    // presupuestos ya filtrados por task_id, así un ID de otra instalación no pasa.
+    const suggestedBudget = suggestedBudgetId ? budgets.find(b => b.id === suggestedBudgetId) : null;
+    if (suggestedBudgetId && !suggestedBudget) {
+      return Response.json({ error: 'El presupuesto sugerido no pertenece a esta tarea' }, { status: 404 });
+    }
+
     const newRound = (task.current_voting_round || 0) + 1;
     if (newRound > config.max_voting_rounds) {
       return Response.json({ error: `Máximo de rondas de votación alcanzado (${config.max_voting_rounds}). Usa la decisión manual.` }, { status: 400 });
@@ -71,12 +78,12 @@ export default async function(req) {
       return Response.json({ error: 'La tarea ya no estaba pendiente de envío (modificada simultáneamente)' }, { status: 409 });
     }
 
-    if (suggestedBudgetId) {
+    if (suggestedBudget) {
       await base44.asServiceRole.entities.Budget.updateMany(
         { task_id: taskId, is_selected: true },
         { $set: { is_selected: false } }
       );
-      await base44.asServiceRole.entities.Budget.update(suggestedBudgetId, { is_selected: true });
+      await base44.asServiceRole.entities.Budget.update(suggestedBudget.id, { is_selected: true });
     }
 
     await Promise.all(members.map(m =>

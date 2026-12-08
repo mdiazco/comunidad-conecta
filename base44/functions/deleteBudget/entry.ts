@@ -24,11 +24,14 @@ export default async function(req) {
 
     const taskList = await base44.asServiceRole.entities.Task.filter({ id: budget.task_id });
     const task = taskList[0];
-    if (task && LOCKED.includes(task.status)) {
+    if (!task) {
+      return Response.json({ error: 'La tarea asociada al presupuesto no existe: no se puede eliminar' }, { status: 409 });
+    }
+    if (LOCKED.includes(task.status)) {
       return Response.json({ error: `La tarea está en "${task.status}": los presupuestos están bloqueados` }, { status: 409 });
     }
 
-    if (task && !isPlatformAdmin(user)) {
+    if (!isPlatformAdmin(user)) {
       const m = await getMembership(base44, user.email, task.community_id);
       if (!m || !['administrador', 'equipo'].includes(m.role)) {
         return Response.json({ error: 'Sin permiso: se requiere administrador o equipo de la instalación' }, { status: 403 });

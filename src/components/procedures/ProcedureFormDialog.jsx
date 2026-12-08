@@ -30,8 +30,8 @@ export default function ProcedureFormDialog({ open, onOpenChange }) {
       let file_url = '';
       if (file) {
         setUploading(true);
-        const result = await base44.integrations.Core.UploadFile({ file });
-        file_url = result.file_url;
+        const result = await base44.integrations.Core.UploadPrivateFile({ file });
+        file_url = result.file_uri;
         setUploading(false);
       }
       return base44.entities.Procedure.create({ ...data, file_url: file_url || undefined });

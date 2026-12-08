@@ -51,11 +51,11 @@ export default function EvidenceUpload({ taskId, communityId, userName }) {
 
     setUploading(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
       await base44.entities.Evidence.create({
         task_id: taskId,
         community_id: communityId,
-        file_url,
+        file_url: file_uri,
         file_name: file.name,
         file_type: ext,
         version: existingEvidences.length + 1,

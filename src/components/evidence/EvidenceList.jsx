@@ -6,6 +6,8 @@ import { Badge } from '@/components/ui/badge';
 import { FileText, Image, Video, ExternalLink } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import EvidenceVideo from '@/components/evidence/EvidenceVideo';
+import FileLink from '@/components/common/FileLink';
 
 export default function EvidenceList({ taskId }) {
   const { data: evidences = [], isLoading } = useQuery({
@@ -44,7 +46,7 @@ export default function EvidenceList({ taskId }) {
                   </div>
                   {ev.comment && <p className="text-xs text-muted-foreground mt-1">{ev.comment}</p>}
                   {['mp4', 'webm', 'mov'].includes(ev.file_type) && (
-                    <video src={ev.file_url} controls className="mt-2 max-h-48 w-full rounded-md bg-black" />
+                    <EvidenceVideo fileUri={ev.file_url} className="mt-2 max-h-48 w-full rounded-md bg-black" />
                   )}
                   <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
                     <span>{ev.uploaded_by_name || 'Usuario'}</span>
@@ -52,9 +54,9 @@ export default function EvidenceList({ taskId }) {
                     <span>{format(new Date(ev.created_date), "d MMM yyyy HH:mm", { locale: es })}</span>
                   </div>
                 </div>
-                <a href={ev.file_url} target="_blank" rel="noopener noreferrer" className="shrink-0 text-primary hover:text-primary/80">
+                <FileLink fileUri={ev.file_url} className="shrink-0 text-primary hover:text-primary/80">
                   <ExternalLink className="h-4 w-4" />
-                </a>
+                </FileLink>
               </div>
             ))}
           </div>

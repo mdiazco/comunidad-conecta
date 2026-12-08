@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import ProcedureFormDialog from '@/components/procedures/ProcedureFormDialog';
 import ProcedureDetailDialog from '@/components/procedures/ProcedureDetailDialog';
+import FileLink from '@/components/common/FileLink';
 import { isSuperAdmin } from '@/lib/permissions';
 
 const CLASS_COLORS = {
@@ -118,9 +119,9 @@ function ProcedureGrid({ procedures, communityMap, onSelect }) {
           {p.description && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{p.description}</p>}
           <p className="text-xs text-muted-foreground mt-2">{communityMap[p.community_id] || ''}</p>
           {p.file_url && (
-            <a href={p.file_url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} className="inline-flex items-center gap-1 text-xs text-primary mt-2 hover:underline">
+            <FileLink fileUri={p.file_url} className="inline-flex items-center gap-1 text-xs text-primary mt-2 hover:underline">
               <ExternalLink className="h-3 w-3" /> Ver documento
-            </a>
+            </FileLink>
           )}
           {p.flow_steps && p.flow_steps.length > 0 && (
             <p className="text-xs text-muted-foreground mt-2">{p.flow_steps.length} pasos</p>

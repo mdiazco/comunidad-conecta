@@ -2,6 +2,7 @@ import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { ExternalLink, ListOrdered } from 'lucide-react';
+import FileLink from '@/components/common/FileLink';
 
 const CLASS_LABELS = {
   administrativo: 'Administrativo',
@@ -29,14 +30,12 @@ export default function ProcedureDetailDialog({ procedure, open, onOpenChange })
         </DialogHeader>
 
         {procedure.file_url && (
-          <a
-            href={procedure.file_url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <FileLink
+            fileUri={procedure.file_url}
             className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
           >
             <ExternalLink className="h-4 w-4" /> Abrir documento adjunto
-          </a>
+          </FileLink>
         )}
 
         {steps.length > 0 && (

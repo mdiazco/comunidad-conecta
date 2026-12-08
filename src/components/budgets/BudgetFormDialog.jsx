@@ -43,8 +43,8 @@ export default function BudgetFormDialog({ open, onOpenChange, taskId, community
     if (!file) return;
     if (file.type !== 'application/pdf') { toast.error('Solo se permiten archivos PDF'); return; }
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    set('file_url', file_url);
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    set('file_url', file_uri);
     setUploading(false);
     toast.success('Archivo subido');
   };
