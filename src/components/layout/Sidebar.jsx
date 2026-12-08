@@ -41,12 +41,12 @@ export default function Sidebar({ user, rbac, collapsed, setCollapsed, mobileOpe
       {/* Brand */}
       <div className={cn(
         "relative z-[1] flex items-center shrink-0 border-b border-white/10",
-        collapsed ? "p-3 justify-center h-[62px]" : "py-0"
+        collapsed ? "p-3 justify-center h-[62px]" : "h-[62px] px-3"
       )}>
         {collapsed ? (
           <BrandLogo variant="mark" className="h-9 w-9" />
         ) : (
-          <BrandLogo fullWidth className="w-full rounded-none" />
+          <BrandLogo className="h-10 w-fit max-w-full" />
         )}
       </div>
 
@@ -149,10 +149,7 @@ export default function Sidebar({ user, rbac, collapsed, setCollapsed, mobileOpe
         {navContent}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className={cn(
-            "absolute -right-3 h-6 w-6 rounded-full bg-card border border-border flex items-center justify-center shadow-md hover:bg-accent transition-colors z-10",
-            collapsed ? "top-[74px]" : "top-[95px]"
-          )}
+          className="absolute -right-3 top-[74px] h-6 w-6 rounded-full bg-card border border-border flex items-center justify-center shadow-md hover:bg-accent transition-colors z-10"
         >
           {collapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronLeft className="h-3 w-3" />}
         </button>
