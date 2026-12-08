@@ -1,15 +1,23 @@
 import { secrets } from "base44:runtime";
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 
 const FROM_EMAIL = "notificacion@comunidadconecta.com";
-const CC_EMAIL = "mdiazco@gmail.com";
 
+// Envía un correo SOLO al usuario autenticado. El destinatario nunca se toma del
+// body de la petición: así la función no puede usarse como relay abierto.
 export default async function(req: Request): Promise<Response> {
   try {
-    const body = await req.json();
-    const { to, subject, html, text } = body || {};
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me().catch(() => null);
+    if (!user?.email) {
+      return Response.json({ error: "No autenticado" }, { status: 401 });
+    }
 
-    if (!to || !subject) {
-      return Response.json({ error: "Faltan campos obligatorios: to, subject" }, { status: 400 });
+    const body = await req.json();
+    const { subject, html, text } = body || {};
+
+    if (!subject || (!html && !text)) {
+      return Response.json({ error: "Faltan campos obligatorios: subject y contenido" }, { status: 400 });
     }
 
     const apiKey = secrets.get("RESEND_API_KEY");
@@ -19,11 +27,10 @@ export default async function(req: Request): Promise<Response> {
 
     const payload = {
       from: FROM_EMAIL,
-      to,
-      cc: CC_EMAIL,
-      subject,
-      ...(html ? { html } : {}),
-      ...(text ? { text } : {}),
+      to: user.email,
+      subject: String(subject).slice(0, 200),
+      ...(html ? { html: String(html) } : {}),
+      ...(text ? { text: String(text) } : {}),
     };
 
     const res = await fetch("https://api.resend.com/emails", {

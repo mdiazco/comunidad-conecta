@@ -37,6 +37,16 @@ export default async function(req) {
 
     let result;
     if (id) {
+      // El presupuesto debe pertenecer a la tarea (y por tanto a la instalación) autorizada.
+      const budgetList = await base44.asServiceRole.entities.Budget.filter({ id });
+      const existing = budgetList[0];
+      if (!existing) {
+        return Response.json({ error: 'Presupuesto no encontrado' }, { status: 404 });
+      }
+      if (existing.task_id !== taskId || existing.community_id !== task.community_id) {
+        return Response.json({ error: 'Sin permiso: el presupuesto no pertenece a la tarea indicada' }, { status: 403 });
+      }
+
       result = await base44.asServiceRole.entities.Budget.update(id, {
         supplier_name: supplierName,
         amount,
