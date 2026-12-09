@@ -101,9 +101,9 @@ export default function Plants() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KpiCard label="Plantas" value={plants.length} hint="Instalaciones registradas" icon={Factory} tone="primary" />
+        <KpiCard label="Empresas" value={companies.length} hint="Clientes en la plataforma" icon={Building2} tone="primary" />
+        <KpiCard label="Plantas" value={plants.length} hint="Instalaciones registradas" icon={Factory} tone="muted" />
         <KpiCard label="Activas" value={plants.filter(p => (p.status || 'active') !== 'inactive').length} hint="En operación" icon={Layers} tone="success" />
-        <KpiCard label="Empresas" value={companies.length} hint="Clientes en la plataforma" icon={Building2} tone="muted" />
         <KpiCard label="Activos" value={assets.length} hint="Equipos asociados" icon={Boxes} tone="warning" />
       </div>
 
